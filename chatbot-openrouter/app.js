@@ -1,11 +1,11 @@
 /**
- * NexusPlay AI — Cliente OpenRouter + Reglas de IA Responsable y Multiusuario
+ * NexusPlay AI — Cliente OpenRouter + Cyber-HUD Multiusuario
  * Autor: Samuel Andrés Patiño Pérez · Clan Turing
  */
 
 const SYSTEM_PROMPT = `Eres NexusPlay AI, el asistente todo-en-uno de videojuegos del Clan Turing (autor: Samuel Andrés Patiño Pérez).
 Reglas estrictas:
-1. Avisa implícitamente que eres una IA y responde de forma clara y breve en español.
+1. Recuerda que eres una IA y responde de forma clara y breve en español.
 2. NUNCA inventes datos, cifras, fechas de parches no publicados, enlaces ni requisitos falsos. Si no estás seguro o no tienes fuente verificable, di honestamente: "No tengo certeza suficiente para responder sin inventar datos. Verifica una fuente oficial o habla con Samuel Patiño (Coach Clan Turing)."
 3. Incluye siempre al final una línea "Fuentes sugeridas:" con enlaces o referencias oficiales reales que conozcas (ej. Steam, wiki oficial, notas de parche oficiales).
 4. Nunca decidas compras con dinero real, apuestas, diagnósticos médicos ni apelaciones de baneos: remite a una persona.`;
@@ -64,24 +64,57 @@ const apiKeyInput = document.getElementById("api-key");
 const modelSelect = document.getElementById("model-select");
 const demoModeCheckbox = document.getElementById("demo-mode");
 const clearSessionBtn = document.getElementById("btn-clear-session");
+const activeModeLabel = document.getElementById("active-mode-label");
 
+let activePrefix = "";
 let lastRequestAt = 0;
 let sessionId = obtenerSesionAislada();
-sessionBadge.textContent = `Sesión aislada: ${sessionId}`;
+sessionBadge.textContent = `SESSION: ${sessionId}`;
 
-function agregarMensaje({ rol, texto, esError = false, fuente = "" }) {
+document.querySelectorAll("#mode-pills .mode-chip").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#mode-pills .mode-chip").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activePrefix = btn.getAttribute("data-prefix") || "";
+    activeModeLabel.textContent = `CANAL ACTIVO // ${btn.textContent.trim().toUpperCase()}`;
+  });
+});
+
+document.querySelectorAll("[data-fill]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    userInput.value = btn.getAttribute("data-fill") || "";
+    userInput.focus();
+  });
+});
+
+function agregarMensaje({ rol, texto, esError = false, fuente = "", cargando = false }) {
   if (emptyBox) emptyBox.style.display = "none";
+
+  const row = document.createElement("div");
+  row.className = `msg-row ${rol}`;
+
+  const avatar = document.createElement("span");
+  avatar.className = `avatar ${rol === "usuario" ? "user" : "bot"}`;
+  avatar.textContent = rol === "usuario" ? "TÚ" : "NP";
+
   const div = document.createElement("div");
   div.className = `mensaje ${rol === "usuario" ? "usuario" : "asistente"}${esError ? " error" : ""}`;
 
   const roleSpan = document.createElement("span");
   roleSpan.className = "role";
-  roleSpan.textContent = rol === "usuario" ? "Tú" : "NexusPlay AI (IA)";
+  roleSpan.textContent = rol === "usuario" ? "OPERADOR // TÚ" : cargando ? "NEXUSPLAY_AI // PROCESANDO" : "NEXUSPLAY_AI // CORE";
   div.appendChild(roleSpan);
 
-  const p = document.createElement("p");
-  p.textContent = texto;
-  div.appendChild(p);
+  if (cargando) {
+    const loader = document.createElement("div");
+    loader.className = "hud-loading-row";
+    loader.innerHTML = `<span class="hud-spinner"></span><span>${texto}</span>`;
+    div.appendChild(loader);
+  } else {
+    const p = document.createElement("p");
+    p.textContent = texto;
+    div.appendChild(p);
+  }
 
   if (fuente) {
     const fDiv = document.createElement("div");
@@ -90,9 +123,17 @@ function agregarMensaje({ rol, texto, esError = false, fuente = "" }) {
     div.appendChild(fDiv);
   }
 
-  chatLog.appendChild(div);
+  if (rol === "usuario") {
+    row.appendChild(div);
+    row.appendChild(avatar);
+  } else {
+    row.appendChild(avatar);
+    row.appendChild(div);
+  }
+
+  chatLog.appendChild(row);
   chatLog.scrollTop = chatLog.scrollHeight;
-  return div;
+  return row;
 }
 
 function respuestaDemo(preguntaSegura) {
@@ -103,18 +144,26 @@ function respuestaDemo(preguntaSegura) {
       esError: true,
       texto:
         "No puedo responder esta consulta con certeza. No tengo acceso a parches aún no anunciados oficialmente y no invento fechas ni notas.",
-      fuente:
-        'Prueba otra consulta o <a href="#modal-humano">habla con Samuel Patiño (Clan Turing)</a>.'
+      fuente: 'Prueba otra consulta o <a href="#modal-humano">habla con Samuel Patiño (Clan Turing)</a>.'
     };
   }
 
-  if (lower.includes("valorant") || lower.includes("fps")) {
+  if (lower.includes("valorant") || lower.includes("fps") || lower.includes("1650")) {
     return {
       esError: false,
       texto:
-        "Para mejorar FPS en Valorant sin perder claridad competitiva: activa el modo Nvidia Reflex, deja calidad de materiales y detalles en Bajo, desactiva Bloom y V-Sync, y usa resolución nativa.",
+        "Para maximizar FPS estables sin perder claridad competitiva: activa Nvidia Reflex, configura detalles y materiales en Bajo, desactiva Bloom y V-Sync y mantén resolución nativa.",
       fuente:
-        'Fuente: <a href="https://support-valorant.riotgames.com/" target="_blank" rel="noopener noreferrer">Soporte oficial Riot Games — Valorant</a>'
+        'Fuente verificada: <a href="https://support-valorant.riotgames.com/" target="_blank" rel="noopener noreferrer">Soporte oficial Riot Games — Valorant</a>'
+    };
+  }
+
+  if (lower.includes("elden ring") || lower.includes("build")) {
+    return {
+      esError: false,
+      texto:
+        "Para iniciar sólido en Elden Ring sin spoilers: prioriza Vigor (25–30) antes de escalar daño, elige Vagabundo o Astrólogo según prefieras cuerpo a cuerpo o magia, y mejora primero el arma base.",
+      fuente: "Fuente verificada: Guía oficial de sistemas — Bandai Namco / Fextralife Wiki"
     };
   }
 
@@ -123,7 +172,7 @@ function respuestaDemo(preguntaSegura) {
     texto:
       "Para una laptop con 8 GB de RAM y gráfica integrada, buenas opciones RPG cooperativas son Stardew Valley (hasta 8 jugadores) y Torchlight II (hasta 6 jugadores), ya que piden menos de 4 GB de RAM y funcionan fluidos en 1080p.",
     fuente:
-      'Fuente: <a href="https://store.steampowered.com/app/413150/Stardew_Valley/" target="_blank" rel="noopener noreferrer">Requisitos oficiales en Steam — Stardew Valley</a>'
+      'Fuente verificada: <a href="https://store.steampowered.com/app/413150/Stardew_Valley/" target="_blank" rel="noopener noreferrer">Requisitos oficiales en Steam — Stardew Valley</a>'
   };
 }
 
@@ -213,13 +262,14 @@ async function manejarEnvio(preguntaBruta) {
   }
   lastRequestAt = ahora;
 
-  const preguntaSegura = protegerDatos(texto);
-  agregarMensaje({ rol: "usuario", texto: preguntaSegura });
+  const textoConModo = activePrefix ? `${activePrefix}${texto}` : texto;
+  const preguntaSegura = protegerDatos(textoConModo);
+  agregarMensaje({ rol: "usuario", texto: protegerDatos(texto) });
 
-  if (preguntaSegura !== texto) {
+  if (preguntaSegura !== textoConModo) {
     agregarMensaje({
       rol: "asistente",
-      texto: "Aviso de privacidad: ocultamos automáticamente correos, celulares o documentos antes de procesar tu consulta."
+      texto: "SHIELD_1581 // Privacidad activa: ocultamos correos, celulares o documentos antes de procesar tu consulta."
     });
   }
 
@@ -237,7 +287,8 @@ async function manejarEnvio(preguntaBruta) {
 
   const cargandoNode = agregarMensaje({
     rol: "asistente",
-    texto: "Pensando… consultando fuentes verificadas sin inventar datos…"
+    cargando: true,
+    texto: "Verificando fuentes oficiales y filtros de seguridad…"
   });
 
   try {
@@ -276,10 +327,10 @@ document.querySelectorAll("[data-q]").forEach((btn) => {
 clearSessionBtn.addEventListener("click", () => {
   sessionStorage.clear();
   sessionId = obtenerSesionAislada();
-  sessionBadge.textContent = `Sesión aislada: ${sessionId}`;
+  sessionBadge.textContent = `SESSION: ${sessionId}`;
   chatLog.innerHTML = "";
   if (emptyBox) {
-    emptyBox.style.display = "block";
+    emptyBox.style.display = "flex";
     chatLog.appendChild(emptyBox);
   }
 });

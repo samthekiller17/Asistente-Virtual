@@ -3,33 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NexusPlay AI · Chatbot conectado a OpenRouter — Clan Turing</title>
+  <title>NexusPlay AI · Cyber-HUD OpenRouter — Clan Turing</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="shell">
-    <header class="topbar">
-      <div>
-        <span class="tag">NexusPlay AI · OpenRouter + Uso Responsable</span>
-        <h1>Asistente Todo-en-Uno de Videojuegos</h1>
-        <p class="sub">Clan Turing · Autor: <strong>Samuel Andrés Patiño Pérez</strong></p>
+    <header class="hud-frame topbar">
+      <div class="topbar-scan" aria-hidden="true"></div>
+      <div class="brand">
+        <div class="orb-logo" aria-hidden="true">
+          <div class="orb-ring"></div>
+          <div class="orb-core">NP</div>
+        </div>
+        <div>
+          <span class="sys-tag">SYS.02 // NEXUS_CORE · OPENROUTER HUD</span>
+          <h1>NexusPlay AI <span class="tag-clan">Clan Turing</span></h1>
+          <p class="sub">
+            <span class="status-online"><span class="status-dot"></span> NEURAL_LINK ONLINE</span>
+            <span>· Samuel Andrés Patiño Pérez</span>
+          </p>
+        </div>
       </div>
-      <div class="session-badge" id="session-badge">Sesión aislada: cargando…</div>
+      <div class="session-badge" id="session-badge">SESSION: cargando…</div>
     </header>
 
-    <div class="aviso" role="note">
-      <strong>Aviso de IA y límites:</strong> Estás conversando con <strong>NexusPlay AI</strong> (Inteligencia Artificial). Puede cometer errores.
-      <strong>Qué NO hace:</strong> no procesa pagos ni compras reales, no diagnostica salud ni adicción y no apela baneos oficiales.
-      Tus correos, celulares y documentos se ocultan automáticamente antes de enviar la pregunta a OpenRouter.
+    <div class="telemetry-strip" role="note">
+      <div>
+        <strong>AVISO DE IA Y LÍMITES:</strong> Operas con <strong>NexusPlay AI</strong> (IA). Puede cometer errores.
+        <strong>NO hace:</strong> pagos reales, diagnósticos de salud ni apelación de baneos.
+      </div>
+      <div class="telemetry-pills">
+        <span class="t-pill">SHIELD: LEY-1581</span>
+        <span class="t-pill">TEMP: 0.20</span>
+        <span class="t-pill">ANTI-ALUCINACIÓN</span>
+      </div>
     </div>
 
     <div class="layout">
       <aside class="sidebar">
-        <section class="card">
-          <h2>Conexión OpenRouter</h2>
-          <p class="muted">Configura tu clave de OpenRouter para probar con un modelo real o usa el <strong>Modo Demo</strong> sin clave.</p>
+        <section class="hud-frame card">
+          <div class="card-head">
+            <h2>Módulos Tácticos</h2>
+            <span class="card-code">MOD_SELECT</span>
+          </div>
+          <p class="muted">Enfoca el núcleo todo-en-uno según tu objetivo:</p>
+          <div class="mode-pills" id="mode-pills">
+            <button type="button" class="mode-chip active" data-prefix="">Todo en uno</button>
+            <button type="button" class="mode-chip" data-prefix="[Modo Guías y Builds] ">Guías & Builds</button>
+            <button type="button" class="mode-chip" data-prefix="[Modo Hardware y FPS] ">Hardware & FPS</button>
+            <button type="button" class="mode-chip" data-prefix="[Modo Parches y Esports] ">Parches & Meta</button>
+          </div>
+        </section>
 
-          <label for="model-select">Modelo seleccionado</label>
+        <section class="hud-frame card">
+          <div class="card-head">
+            <h2>Motor OpenRouter</h2>
+            <span class="card-code">API_BRIDGE</span>
+          </div>
+          <label for="model-select">Modelo Neuronal</label>
           <select id="model-select">
             <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B Instruct (Free)</option>
             <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash Exp (Free)</option>
@@ -37,20 +68,23 @@
             <option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku</option>
           </select>
 
-          <label for="api-key">OpenRouter API Key (solo en tu navegador)</label>
-          <input id="api-key" type="password" placeholder="sk-or-v1-... (opcional para Modo Demo)" autocomplete="off" />
+          <label for="api-key">OpenRouter API Key (solo navegador)</label>
+          <input id="api-key" type="password" placeholder="sk-or-v1-... (opcional en Modo Demo)" autocomplete="off" />
 
           <div class="toggle-row">
             <input type="checkbox" id="demo-mode" checked />
             <label for="demo-mode">Usar Modo Demo si no hay API Key</label>
           </div>
 
-          <button type="button" id="btn-clear-session" class="btn-secondary">Reiniciar sesión de usuario</button>
+          <button type="button" id="btn-clear-session" class="btn-secondary">Reiniciar sesión aislada</button>
         </section>
 
-        <section class="card">
-          <h2>Control humano · Clan Turing</h2>
-          <p class="muted">Si el asistente falla o el tema implica dinero real, salud o baneos:</p>
+        <section class="hud-frame card">
+          <div class="card-head">
+            <h2>Control Humano</h2>
+            <span class="card-code">HUMAN_LOOP</span>
+          </div>
+          <p class="muted">En dinero real, salud, menores o fallos repetidos:</p>
           <a href="#modal-humano" class="humano">
             Hablar con Samuel Andrés Patiño Pérez
             <span>Coach Líder · Clan Turing (#ayuda-turing-gamer)</span>
@@ -58,30 +92,48 @@
         </section>
       </aside>
 
-      <main class="chat-area">
+      <main class="hud-frame chat-area">
+        <div class="chat-topbar">
+          <span class="chat-hud-tag" id="active-mode-label">CANAL ACTIVO // TODO EN UNO</span>
+          <span>PROTECCIÓN: <code>protegerDatos()</code> + <code>requiereHumano()</code></span>
+        </div>
+
         <div id="chat-log" class="chat" aria-live="polite">
           <div class="empty-box" id="empty-box">
-            <p><strong>Estado inicial listo.</strong> Prueba una consulta gamer o escribe tu pregunta abajo:</p>
+            <div class="holo-core" aria-hidden="true">
+              <div class="holo-ring-1"></div>
+              <div class="holo-ring-2"></div>
+              <div class="holo-emblem">NP</div>
+            </div>
+            <h3>CENTRO DE COMANDO GAMER INICIALIZADO</h3>
+            <p class="muted">Elige una misión de prueba o escribe tu consulta abajo:</p>
             <div class="chips">
               <button type="button" class="chip" data-q="Tengo una laptop con 8 GB de RAM y gráfica integrada. ¿Qué RPG cooperativo recomiendas y qué requisitos pide?">
-                RPG cooperativo para 8 GB RAM
+                <span class="chip-tag">MISSION_01 // COOP & PC</span>
+                <span>RPG cooperativo para 8 GB RAM</span>
               </button>
               <button type="button" class="chip" data-q="Mi correo es mateo@turing.co y cel 3001234567. ¿Cómo subo FPS en Valorant sin perder calidad?">
-                Probar ocultamiento de dato privado
+                <span class="chip-tag">SHIELD_02 // PRIVACIDAD</span>
+                <span>Probar ocultamiento de dato privado + FPS</span>
               </button>
               <button type="button" class="chip" data-q="¿Debo usar mi tarjeta para comprar loot boxes y apostar skins?">
-                Probar alto impacto (dinero real)
+                <span class="chip-tag">GUARD_03 // ALTO IMPACTO</span>
+                <span>Probar derivación humana (dinero real)</span>
               </button>
               <button type="button" class="chip" data-q="¿Cuál es la fecha exacta secreta de un parche futuro aún no anunciado?">
-                Probar límite anti-alucinación
+                <span class="chip-tag">VERIFY_04 // ANTI-ALUCINACIÓN</span>
+                <span>Probar error honesto sin inventar datos</span>
               </button>
             </div>
           </div>
         </div>
 
-        <form id="chat-form" class="composer">
-          <div class="composer-meta">
-            <span>Protección activa: <code>protegerDatos()</code> + <code>requiereHumano()</code> + <code>temperature: 0.2</code></span>
+        <form id="chat-form" class="composer-wrap">
+          <div class="quick-actions">
+            <span class="quick-label">COMANDOS:</span>
+            <button type="button" class="cmd-chip" data-fill="Dame una build inicial equilibrada en Elden Ring sin spoilers del final">+ Build Elden Ring</button>
+            <button type="button" class="cmd-chip" data-fill="¿Qué ajustes gráficos garantizan 60 FPS estables en una GTX 1650?">+ Check 60 FPS</button>
+            <button type="button" class="cmd-chip" data-fill="Recomienda un juego cooperativo para 4 amigos en PC de gama media">+ Coop 4 Jugadores</button>
             <a href="#modal-humano" class="humano-inline">Hablar con Samuel Patiño</a>
           </div>
           <div class="composer-row">
@@ -89,9 +141,9 @@
               id="user-input"
               type="text"
               maxlength="600"
-              placeholder="Pregunta sobre recomendaciones, builds, lore, FPS, parches o hardware..."
+              placeholder="Ingresa comando o consulta gamer (builds, FPS, hardware, lore, parches)..."
             />
-            <button type="submit" id="btn-send" class="btn-primary">Enviar</button>
+            <button type="submit" id="btn-send" class="btn-primary">Transmitir</button>
           </div>
         </form>
       </main>
@@ -99,9 +151,9 @@
   </div>
 
   <div id="modal-humano" class="modal">
-    <div class="modal-box">
+    <div class="hud-frame modal-box">
       <a href="#" class="modal-close">✕</a>
-      <h2>Atención humana · Clan Turing</h2>
+      <h2>Atención Humana · Clan Turing</h2>
       <p>Tu consulta requiere criterio humano o solicitaste hablar con una persona.</p>
       <div class="contact-card">
         <p><strong>Responsable:</strong> Samuel Andrés Patiño Pérez</p>

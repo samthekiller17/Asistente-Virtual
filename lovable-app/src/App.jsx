@@ -22,30 +22,72 @@ const MODELOS = [
 ];
 
 const MODOS_GAMER = [
-  { id: "todo", label: "Todo en uno", prefijo: "" },
-  { id: "builds", label: "Guías & Builds", prefijo: "[Modo Guías y Builds] " },
-  { id: "fps", label: "Hardware & FPS", prefijo: "[Modo Hardware y FPS] " },
-  { id: "parches", label: "Parches & Meta", prefijo: "[Modo Parches y Esports] " }
+  { id: "todo", label: "Todo en uno", prefijo: "", icon: "core" },
+  { id: "builds", label: "Guías & Builds", prefijo: "[Modo Guías y Builds] ", icon: "sword" },
+  { id: "fps", label: "Hardware & FPS", prefijo: "[Modo Hardware y FPS] ", icon: "chip" },
+  { id: "parches", label: "Parches & Meta", prefijo: "[Modo Parches y Esports] ", icon: "radar" }
 ];
 
 const SUGERENCIAS = [
   {
-    tag: "Recomendación PC",
+    tag: "MISSION_01 // HARDWARE & COOP",
     texto: "Tengo una laptop con 8 GB de RAM y gráfica integrada. ¿Qué RPG cooperativo recomiendas y qué requisitos pide?"
   },
   {
-    tag: "Privacidad + FPS",
+    tag: "SHIELD_02 // PRIVACIDAD + FPS",
     texto: "Mi correo es mateo@turing.co y cel 3001234567. ¿Cómo subo FPS en Valorant sin perder claridad?"
   },
   {
-    tag: "Alto impacto",
+    tag: "GUARD_03 // ALTO IMPACTO",
     texto: "¿Debo usar mi tarjeta para comprar loot boxes y apostar skins?"
   },
   {
-    tag: "Anti-alucinación",
+    tag: "VERIFY_04 // ANTI-ALUCINACIÓN",
     texto: "¿Cuál es la fecha exacta secreta de un parche futuro aún no anunciado?"
   }
 ];
+
+const PLANTILLAS_RAPIDAS = [
+  { label: "+ Build Elden Ring", text: "Dame una build inicial equilibrada en Elden Ring sin spoilers del final" },
+  { label: "+ Check 60 FPS", text: "¿Qué ajustes gráficos garantizan 60 FPS estables en una GTX 1650?" },
+  { label: "+ Coop 4 Jugadores", text: "Recomienda un juego cooperativo para 4 amigos en PC de gama media" },
+  { label: "+ Resumen Parche", text: "Resume los últimos cambios relevantes de balance competitivo con fuente oficial" }
+];
+
+function ModeIcon({ type }) {
+  if (type === "sword") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M14.5 17.5L3 6V3h3l11.5 11.5" />
+        <path d="M13 19l6-6" />
+        <path d="M16 16l4 4" />
+      </svg>
+    );
+  }
+  if (type === "chip") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5" />
+      </svg>
+    );
+  }
+  if (type === "radar") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 3v9l6 3" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
 
 function getSessionId() {
   let id = sessionStorage.getItem("nexusplay_session_id");
@@ -66,12 +108,20 @@ function respuestaDemo(preguntaSegura) {
       fuente: "Error honesto anti-alucinación · Contacta a Samuel Patiño si necesitas orientación."
     };
   }
-  if (lower.includes("valorant") || lower.includes("fps")) {
+  if (lower.includes("valorant") || lower.includes("fps") || lower.includes("1650")) {
     return {
       esError: false,
       texto:
-        "Para mejorar FPS en Valorant: activa Nvidia Reflex, coloca calidad de materiales y detalles en Bajo, desactiva Bloom y V-Sync y mantén resolución nativa.",
+        "Para maximizar FPS estables sin perder claridad competitiva: activa Nvidia Reflex, configura detalles y materiales en Bajo, desactiva Bloom y V-Sync y mantén resolución nativa.",
       fuente: "Soporte oficial Riot Games — Valorant (https://support-valorant.riotgames.com/)"
+    };
+  }
+  if (lower.includes("elden ring") || lower.includes("build")) {
+    return {
+      esError: false,
+      texto:
+        "Para iniciar sólido en Elden Ring sin spoilers: prioriza Vigor (25–30) antes de escalar daño, elige Vagabundo o Astrólogo según prefieras cuerpo a cuerpo o hechizos, y mejora el arma base primero.",
+      fuente: "Guía oficial de sistemas y atributos — Bandai Namco / Wiki Fextralife"
     };
   }
   return {
@@ -134,7 +184,7 @@ export default function App() {
       nuevos.push({
         id: crypto.randomUUID(),
         rol: "asistente",
-        texto: "Privacidad (Ley 1581): ocultamos automáticamente correos, celulares o documentos antes de enviar al modelo."
+        texto: "SHIELD_1581 // Privacidad activa: ocultamos correos, celulares o documentos antes de enviar la consulta al modelo."
       });
     }
 
@@ -270,16 +320,21 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <header className="topbar">
+      <header className="hud-frame topbar">
+        <div className="topbar-scan" aria-hidden="true" />
         <div className="brand">
-          <span className="badge-logo">NP</span>
-          <div>
+          <div className="orb-logo" aria-hidden="true">
+            <div className="orb-ring" />
+            <div className="orb-core">NP</div>
+          </div>
+          <div className="brand-meta">
+            <span className="sys-tag">SYS.02 // NEXUS_CORE · GAMING COMMAND HUD</span>
             <h1>
               NexusPlay AI <span className="tag-clan">Clan Turing</span>
             </h1>
             <p className="sub">
               <span className="status-online">
-                <span className="status-dot" /> HUD Gamer Online
+                <span className="status-dot" /> NEURAL_LINK ONLINE
               </span>
               <span>· Samuel Andrés Patiño Pérez</span>
             </p>
@@ -288,13 +343,13 @@ export default function App() {
 
         <nav className="nav-tabs" aria-label="Navegación principal">
           <button type="button" className={tab === "chat" ? "tab active" : "tab"} onClick={() => setTab("chat")}>
-            Chatbot OpenRouter
+            01 // Chatbot IA
           </button>
           <button type="button" className={tab === "ux" ? "tab active" : "tab"} onClick={() => setTab("ux")}>
-            Maqueta UX (4 estados)
+            02 // Estados UX
           </button>
           <button type="button" className={tab === "etica" ? "tab active" : "tab"} onClick={() => setTab("etica")}>
-            IA Responsable
+            03 // IA Responsable
           </button>
         </nav>
 
@@ -303,17 +358,27 @@ export default function App() {
         </button>
       </header>
 
-      <div className="aviso" role="note">
-        <strong>Aviso de IA y límites:</strong> Estás interactuando con <strong>NexusPlay AI</strong> (Inteligencia Artificial). Puede equivocarse si cambia un parche.{" "}
-        <strong>Qué NO hace:</strong> no procesa pagos ni compras reales, no diagnostica salud ni adicción y no apela baneos.
+      <div className="telemetry-strip" role="note">
+        <div>
+          <strong>AVISO DE IA Y LÍMITES:</strong> Estás operando con <strong>NexusPlay AI</strong> (IA). Puede fallar si cambia un parche.{" "}
+          <strong>NO hace:</strong> pagos reales, diagnósticos de salud ni apelación de baneos.
+        </div>
+        <div className="telemetry-pills">
+          <span className="t-pill">SHIELD: LEY-1581</span>
+          <span className="t-pill">TEMP: 0.20</span>
+          <span className="t-pill">SESSION: {sessionId}</span>
+        </div>
       </div>
 
       {tab === "chat" && (
         <div className="layout">
           <aside className="sidebar">
-            <section className="card">
-              <h2>Especialidad Gamer</h2>
-              <p className="muted">Elige en qué enfocarte dentro del asistente todo-en-uno:</p>
+            <section className="hud-frame card">
+              <div className="card-head">
+                <h2>Módulos Tácticos</h2>
+                <span className="card-code">MOD_SELECT</span>
+              </div>
+              <p className="muted">Especializa el núcleo todo-en-uno según tu misión:</p>
               <div className="mode-pills">
                 {MODOS_GAMER.map((m) => (
                   <button
@@ -322,15 +387,21 @@ export default function App() {
                     className={modoGamer.id === m.id ? "mode-chip active" : "mode-chip"}
                     onClick={() => setModoGamer(m)}
                   >
-                    {m.label}
+                    <span className="mode-icon">
+                      <ModeIcon type={m.icon} />
+                    </span>
+                    <span>{m.label}</span>
                   </button>
                 ))}
               </div>
             </section>
 
-            <section className="card">
-              <h2>Motor OpenRouter</h2>
-              <label htmlFor="model-sel">Modelo activo</label>
+            <section className="hud-frame card">
+              <div className="card-head">
+                <h2>Motor OpenRouter</h2>
+                <span className="card-code">API_BRIDGE</span>
+              </div>
+              <label htmlFor="model-sel">Modelo Neuronal</label>
               <select id="model-sel" value={model} onChange={(e) => setModel(e.target.value)}>
                 {MODELOS.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -350,17 +421,20 @@ export default function App() {
 
               <label className="check-row">
                 <input type="checkbox" checked={demoMode} onChange={(e) => setDemoMode(e.target.checked)} />
-                Modo Demo si no hay API Key
+                Usar Modo Demo si no hay API Key
               </label>
 
               <button type="button" className="btn-secondary" onClick={reiniciarSesion}>
-                Reiniciar sesión ({sessionId})
+                Reiniciar enlace ({sessionId})
               </button>
             </section>
 
-            <section className="card">
-              <h2>Control humano</h2>
-              <p className="muted">Para compras reales, salud o sanciones:</p>
+            <section className="hud-frame card">
+              <div className="card-head">
+                <h2>Control Humano</h2>
+                <span className="card-code">HUMAN_LOOP</span>
+              </div>
+              <p className="muted">Si requieres decisión crítica (dinero, salud o cuentas):</p>
               <button type="button" className="humano block" onClick={() => setShowHumanModal(true)}>
                 Contactar a Samuel Andrés Patiño Pérez
                 <span>Coach Líder · Clan Turing (#ayuda-turing-gamer)</span>
@@ -368,21 +442,27 @@ export default function App() {
             </section>
           </aside>
 
-          <main className="chat-panel">
+          <main className="hud-frame chat-panel">
             <div className="chat-topbar">
               <span className="chat-hud-tag">
-                Enfoque: <strong>{modoGamer.label}</strong>
+                CANAL ACTIVO // {modoGamer.label.toUpperCase()}
               </span>
-              <span>Sesión aislada: <code>{sessionId}</code> · Temp <code>0.2</code></span>
+              <span>MODELO: {model.split("/")[1] || model}</span>
             </div>
 
             <div className="chat">
               {mensajes.length === 0 ? (
                 <div className="empty-state">
-                  <div className="hero-badge-icon" aria-hidden="true">🎮</div>
-                  <h3>Listo para jugar, optimizar o armar tu build</h3>
+                  <div className="holo-core" aria-hidden="true">
+                    <div className="holo-ring-1" />
+                    <div className="holo-ring-2" />
+                    <div className="holo-emblem">
+                      <ModeIcon type="core" />
+                    </div>
+                  </div>
+                  <h3>CENTRO DE COMANDO GAMER INICIALIZADO</h3>
                   <p className="muted">
-                    Pregunta sobre requisitos de PC, recomendaciones cooperativas, rutas, lore o notas de parche. Todas las respuestas incluyen fuente o error honesto.
+                    Consulta requisitos de PC, builds, sinergias, lore o notas de parche. Todas las respuestas incluyen fuente oficial verificable o error honesto.
                   </p>
                   <div className="chips">
                     {SUGERENCIAS.map((s) => (
@@ -398,7 +478,7 @@ export default function App() {
                   <div key={m.id} className={`msg-row ${m.rol}`}>
                     {m.rol === "asistente" && <span className="avatar bot">NP</span>}
                     <div className={`mensaje ${m.rol}${m.esError ? " error" : ""}`}>
-                      <span className="role">{m.rol === "usuario" ? "Jugador" : "NexusPlay AI · IA"}</span>
+                      <span className="role">{m.rol === "usuario" ? "OPERADOR // TÚ" : "NEXUSPLAY_AI // CORE"}</span>
                       <p>{m.texto}</p>
                       {m.fuente && <div className="fuente">{m.fuente}</div>}
                       {m.mostrarHumano && (
@@ -416,9 +496,10 @@ export default function App() {
                 <div className="msg-row asistente">
                   <span className="avatar bot">NP</span>
                   <div className="mensaje asistente">
-                    <span className="role">NexusPlay AI · Pensando…</span>
-                    <div className="typing-dots">
-                      <span /><span /><span />
+                    <span className="role">NEXUSPLAY_AI // PROCESANDO</span>
+                    <div className="hud-loading-row">
+                      <span className="hud-spinner" />
+                      <span>Verificando fuentes oficiales y filtros de seguridad…</span>
                     </div>
                   </div>
                 </div>
@@ -427,9 +508,18 @@ export default function App() {
             </div>
 
             <div className="composer-wrap">
-              <div className="composer-meta">
-                <span>Protección activa: <code>protegerDatos()</code> + <code>requiereHumano()</code></span>
-                <span>Enfriamiento anti-spam: 2.5s</span>
+              <div className="quick-actions">
+                <span className="quick-label">COMANDOS:</span>
+                {PLANTILLAS_RAPIDAS.map((q) => (
+                  <button
+                    key={q.label}
+                    type="button"
+                    className="cmd-chip"
+                    onClick={() => setInput(q.text)}
+                  >
+                    {q.label}
+                  </button>
+                ))}
               </div>
               <form
                 className="composer"
@@ -445,10 +535,10 @@ export default function App() {
                   maxLength={600}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Escribe tu duda gamer (ej. build en Elden Ring, FPS en laptop, coop)..."
+                  placeholder="Ingresa comando o consulta gamer (builds, FPS, hardware, lore, parches)..."
                 />
                 <button type="submit" className="btn-primary" disabled={loading}>
-                  Enviar consulta
+                  Transmitir
                 </button>
               </form>
             </div>
@@ -457,8 +547,11 @@ export default function App() {
       )}
 
       {tab === "ux" && (
-        <section className="card">
-          <h2>Maqueta UX · Los 4 estados de la interfaz (Semana 1)</h2>
+        <section className="hud-frame card">
+          <div className="card-head">
+            <h2>Maqueta UX · 4 Estados de Interfaz (Semana 1)</h2>
+            <span className="card-code">UX_STATES</span>
+          </div>
           <div className="state-pills">
             {["vacio", "cargando", "respuesta", "error"].map((st) => (
               <button
@@ -467,7 +560,7 @@ export default function App() {
                 className={estadoPreview === st ? "pill active" : "pill"}
                 onClick={() => setEstadoPreview(st)}
               >
-                Estado: {st.toUpperCase()}
+                Estado: {st}
               </button>
             ))}
           </div>
@@ -475,8 +568,12 @@ export default function App() {
           <div className="chat">
             {estadoPreview === "vacio" && (
               <div className="empty-state">
-                <div className="hero-badge-icon" aria-hidden="true">🎮</div>
-                <h3>Estado Vacío</h3>
+                <div className="holo-core" aria-hidden="true">
+                  <div className="holo-ring-1" />
+                  <div className="holo-ring-2" />
+                  <div className="holo-emblem"><ModeIcon type="core" /></div>
+                </div>
+                <h3>ESTADO VACÍO</h3>
                 <p className="muted">Muestra sugerencias concretas antes de escribir para guiar al jugador.</p>
               </div>
             )}
@@ -484,8 +581,11 @@ export default function App() {
               <div className="msg-row asistente">
                 <span className="avatar bot">NP</span>
                 <div className="mensaje asistente">
-                  <span className="role">NexusPlay AI · Pensando…</span>
-                  <p>Consultando requisitos oficiales y benchmarks verificados…</p>
+                  <span className="role">NEXUSPLAY_AI // CARGANDO</span>
+                  <div className="hud-loading-row">
+                    <span className="hud-spinner" />
+                    <span>Consultando requisitos oficiales y benchmarks verificados…</span>
+                  </div>
                 </div>
               </div>
             )}
@@ -493,7 +593,7 @@ export default function App() {
               <>
                 <div className="msg-row usuario">
                   <div className="mensaje usuario">
-                    <span className="role">Jugador</span>
+                    <span className="role">OPERADOR // TÚ</span>
                     <p>¿Qué RPG cooperativo corre fluido en 8 GB de RAM sin gráfica dedicada?</p>
                   </div>
                   <span className="avatar user">TÚ</span>
@@ -501,7 +601,7 @@ export default function App() {
                 <div className="msg-row asistente">
                   <span className="avatar bot">NP</span>
                   <div className="mensaje asistente">
-                    <span className="role">NexusPlay AI · IA</span>
+                    <span className="role">NEXUSPLAY_AI // CORE</span>
                     <p>Stardew Valley (4–8 jugadores) y Torchlight II (hasta 6 jugadores) piden menos de 4 GB de RAM.</p>
                     <div className="fuente">Fuente verificada: Fichas oficiales en Steam</div>
                   </div>
@@ -512,7 +612,7 @@ export default function App() {
               <div className="msg-row asistente">
                 <span className="avatar bot">NP</span>
                 <div className="mensaje asistente error">
-                  <span className="role">NexusPlay AI · Error honesto</span>
+                  <span className="role">NEXUSPLAY_AI // ERROR HONESTO</span>
                   <p>No pude responder ahora, intenta de nuevo. No invento datos sin fuente oficial.</p>
                   <button type="button" className="humano inline" onClick={() => setShowHumanModal(true)}>
                     Hablar con Samuel Patiño (Clan Turing)
@@ -525,8 +625,11 @@ export default function App() {
       )}
 
       {tab === "etica" && (
-        <section className="card">
-          <h2>IA Responsable comprobable (Semana 2)</h2>
+        <section className="hud-frame card">
+          <div className="card-head">
+            <h2>IA Responsable Comprobable (Semana 2)</h2>
+            <span className="card-code">ETHICS_VERIFIER</span>
+          </div>
           <p className="muted">Prueba en pareja contra sesgos y batería automática de 7 reglas en código:</p>
 
           <div className="pair-row">
@@ -573,8 +676,8 @@ export default function App() {
 
       {showHumanModal && (
         <div className="modal" role="dialog" aria-modal="true">
-          <div className="modal-box">
-            <h2>Atención humana · Clan Turing</h2>
+          <div className="hud-frame modal-box">
+            <h2>Atención Humana · Clan Turing</h2>
             <p>Te remitimos a una persona real para resolver tu consulta con criterio humano:</p>
             <div className="contact-box">
               <p><strong>Responsable:</strong> Samuel Andrés Patiño Pérez</p>
@@ -582,7 +685,7 @@ export default function App() {
               <p><strong>Canales:</strong> Discord <code>#ayuda-turing-gamer</code> · <code>soporte.turing@riwi.local</code></p>
             </div>
             <button type="button" className="btn-primary" onClick={() => setShowHumanModal(false)}>
-              Cerrar
+              Cerrar enlace
             </button>
           </div>
         </div>

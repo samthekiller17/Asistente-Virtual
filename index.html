@@ -3,129 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NexusPlay AI · Clan Turing — Centro de Entregables</title>
+  <title>NexusPlay AI · Clan Turing — Centro Cyber-HUD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #121a2b;
-      --border: #273552;
-      --text: #eef2ff;
-      --muted: #a5b4cf;
-      --accent: #38bdf8;
-      --emerald: #34d399;
+      --bg: #03050c;
+      --glass: rgba(11, 17, 34, 0.82);
+      --border: rgba(0, 240, 255, 0.24);
+      --text: #eef6ff;
+      --muted: #8fa4c4;
+      --cyan: #00f0ff;
+      --violet: #9d4edd;
+      --emerald: #00ffa3;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #172542 0%, var(--bg) 55%);
+      font-family: "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(650px 420px at 10% 8%, rgba(157, 78, 221, 0.22), transparent 65%),
+        radial-gradient(700px 440px at 90% 10%, rgba(0, 240, 255, 0.16), transparent 60%),
+        #03050c;
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
     }
-    .wrap {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 32px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
     }
-    .hero {
-      background: var(--card);
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 34px 20px; display: flex; flex-direction: column; gap: 20px; }
+    .hud-frame {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 4, 18, 0.78);
     }
+    .hero { padding: 26px; overflow: hidden; }
     .badge {
       display: inline-block;
-      background: rgba(52, 211, 153, 0.16);
+      font-family: "JetBrains Mono", monospace;
+      background: rgba(0, 255, 163, 0.12);
       color: var(--emerald);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+      border: 1px solid rgba(0, 255, 163, 0.45);
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-bottom: 10px;
     }
-    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    h1 {
+      margin: 0 0 8px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.7rem;
+      background: linear-gradient(90deg, #fff, #7df9ff, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
     p { margin: 0; color: var(--muted); }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
-    .card h2 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card-code { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--cyan); margin-bottom: 6px; display: block; }
+    .card h2 { margin: 0 0 8px; font-family: "Orbitron", sans-serif; font-size: 1.05rem; }
     .btn {
       display: inline-block;
       text-align: center;
       text-decoration: none;
-      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-      color: #061320;
+      background: linear-gradient(135deg, var(--cyan), #3b82f6 55%, var(--violet));
+      color: #030712;
+      font-family: "Rajdhani", sans-serif;
       font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       padding: 10px 14px;
       border-radius: 10px;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
     }
-    .btn:hover { filter: brightness(1.08); }
-    .meta {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      font-size: 0.92rem;
-    }
-    .meta a { color: var(--accent); }
-    @media (max-width: 820px) {
-      .cards { grid-template-columns: 1fr; }
-    }
+    .btn:hover { filter: brightness(1.1); box-shadow: 0 0 22px rgba(0, 240, 255, 0.35); }
+    .meta { padding: 20px 22px; font-size: 0.92rem; }
+    .meta a { color: var(--cyan); }
+    @media (max-width: 840px) { .cards { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <span class="badge">Clan Turing · Riwi DL_MEDC8+ · Trayecto 2</span>
+    <header class="hud-frame hero">
+      <span class="badge">SYS.00 // CLAN TURING · RIWI DL_MEDC8+ · TRAYECTO 2</span>
       <h1>NexusPlay AI — Asistente Todo-en-Uno de Videojuegos</h1>
-      <p>Autor: <strong>Samuel Andrés Patiño Pérez</strong> · Entregables de Semana 1, Semana 2 y prototipo conectado a OpenRouter.</p>
+      <p>Autor: <strong>Samuel Andrés Patiño Pérez</strong> · Interfaz Cyber-HUD futurista, maqueta Semana 1, IA responsable Semana 2 y cliente OpenRouter.</p>
     </header>
 
     <section class="cards">
-      <article class="card">
+      <article class="hud-frame card">
         <div>
+          <span class="card-code">MODULE_01 // UX HTML+CSS</span>
           <h2>Semana 1 · Maqueta UX</h2>
-          <p>Prototipo navegable en HTML y CSS con los 4 estados, ejemplo con fuente y error honesto, aviso de límites, control humano y correcciones tras prueba de equipo.</p>
+          <p>Prototipo navegable en HTML y CSS con los 4 estados, ejemplo con fuente y error honesto, aviso de límites, control humano y prueba con otro equipo.</p>
         </div>
         <a class="btn" href="./semana-1-maqueta-ux/index.html">Abrir Semana 1</a>
       </article>
 
-      <article class="card">
+      <article class="hud-frame card">
         <div>
+          <span class="card-code">MODULE_02 // RESPONSIBLE AI</span>
           <h2>Semana 2 · IA Responsable</h2>
           <p>Simulador verificable de privacidad (<code>protegerDatos</code>), pruebas en pareja contra sesgos y derivación humana en decisiones de alto impacto.</p>
         </div>
         <a class="btn" href="./semana-2-ia-responsable/index.html">Abrir Semana 2</a>
       </article>
 
-      <article class="card">
+      <article class="hud-frame card">
         <div>
-          <h2>Chatbot + OpenRouter</h2>
+          <span class="card-code">MODULE_03 // LIVE OPENROUTER</span>
+          <h2>Chatbot Cyber-HUD</h2>
           <p>Versión funcional multiusuario conectada a OpenRouter (con Modo Demo incluido), baja temperatura y control anti-alucinación.</p>
         </div>
         <a class="btn" href="./chatbot-openrouter/index.html">Probar Chatbot</a>
       </article>
     </section>
 
-    <section class="meta">
-      <strong>Documentación adicional en el repositorio:</strong>
+    <section class="hud-frame meta">
+      <strong>Documentación técnica en el repositorio:</strong>
       <ul>
         <li><a href="./semana-1-maqueta-ux/prueba-equipo.md">Registro de prueba con otro equipo (Semana 1)</a></li>
         <li><a href="./semana-2-ia-responsable/decisiones-uso-responsable.md">Lista completa de decisiones de uso responsable (Semana 2)</a></li>
