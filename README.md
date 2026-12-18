@@ -16,6 +16,7 @@ Este repositorio agrupa las evidencias de **Semana 1** y **Semana 2**:
 | :--- | :--- | :--- | :--- |
 | **Semana 1** | Maqueta navegable en HTML/CSS, 4 estados, flujo de interacción y prueba con otro equipo | [`semana-1-maqueta-ux/`](./semana-1-maqueta-ux/) | [Abrir maqueta](./semana-1-maqueta-ux/index.html) |
 | **Semana 2** | Lista de decisiones de uso responsable concretas y comprobables + simulador JS verificable | [`semana-2-ia-responsable/`](./semana-2-ia-responsable/) | [Abrir verificador](./semana-2-ia-responsable/index.html) |
+| **OpenRouter + Resumen** | Conexión OpenRouter multiusuario, comparativa de modelos y guía Lovable | [`chatbot-openrouter/`](./chatbot-openrouter/) | [Abrir chatbot](./chatbot-openrouter/index.html) · [Resumen](./resumen-funciones-y-decisiones.md) |
 
 ---
 
