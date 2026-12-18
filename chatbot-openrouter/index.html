@@ -3,14 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NexusPlay AI · Clan Turing — Asistente de Videojuegos</title>
+  <title>NexusPlay AI · Clan Turing — Liquid Glass</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
   <div class="app-shell">
-    <header class="topbar">
+    <header class="liquid-glass topbar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
+        <div class="ios-squircle brand-squircle" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="6" y1="12" x2="10" y2="12"></line>
             <line x1="8" y1="10" x2="8" y2="14"></line>
@@ -26,7 +32,7 @@
       </div>
 
       <div class="top-actions">
-        <a href="#modal-modelo" class="model-trigger" id="model-trigger-label">
+        <a href="#modal-modelo" class="glass-pill-btn">
           <span class="model-dot"></span>
           <span id="active-model-short">Llama 3.3</span>
           <span aria-hidden="true">▾</span>
@@ -36,19 +42,19 @@
       </div>
     </header>
 
-    <div class="aviso-soft" role="note">
+    <div class="aviso-glass" role="note">
       <span>
         <strong>NexusPlay AI</strong> puede equivocarse si cambia un parche.
         <strong>No hace:</strong> pagos reales, salud ni apelación de baneos.
       </span>
-      <span class="aviso-tag">IA transparente · Ley 1581</span>
+      <span class="aviso-tag">Liquid Glass · Ley 1581</span>
     </div>
 
-    <main class="chat-stage">
+    <main class="liquid-glass chat-stage">
       <div id="chat-log" class="chat-feed" aria-live="polite">
         <div class="welcome-hero" id="empty-box">
-          <div class="welcome-orb" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="ios-squircle hero-squircle" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="6" y1="12" x2="10" y2="12"></line>
               <line x1="8" y1="10" x2="8" y2="14"></line>
               <line x1="15" y1="13" x2="15.01" y2="13"></line>
@@ -57,7 +63,7 @@
             </svg>
           </div>
           <h2>¿Qué jugamos o optimizamos hoy?</h2>
-          <p>Tu asistente todo-en-uno de videojuegos: recomendaciones, builds, FPS, lore y parches con fuentes verificadas.</p>
+          <p>Asistente todo-en-uno de videojuegos con estética translúcida: recomendaciones, builds, FPS, lore y parches con fuentes verificadas.</p>
 
           <div class="pill-row" id="mode-pills">
             <button type="button" class="mini-pill active" data-prefix="">Todo en uno</button>
@@ -69,20 +75,40 @@
 
           <div class="suggest-grid">
             <button type="button" class="suggest-card" data-q="Tengo una laptop con 8 GB de RAM y gráfica integrada. ¿Qué RPG cooperativo recomiendas y qué requisitos pide?">
-              <span class="suggest-label">Coop & Laptop</span>
-              <span>RPG cooperativo para 8 GB de RAM y gráfica integrada</span>
+              <span class="ios-squircle mini-squircle" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/></svg>
+              </span>
+              <span class="suggest-text">
+                <span class="suggest-label">Coop & Laptop</span>
+                <span>RPG cooperativo para 8 GB de RAM y gráfica integrada</span>
+              </span>
             </button>
             <button type="button" class="suggest-card" data-q="Mi correo es mateo@turing.co y cel 3001234567. ¿Cómo subo FPS en Valorant sin perder claridad?">
-              <span class="suggest-label">Privacidad + FPS</span>
-              <span>Ocultar dato privado automáticamente y subir FPS en Valorant</span>
+              <span class="ios-squircle mini-squircle" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span class="suggest-text">
+                <span class="suggest-label">Privacidad + FPS</span>
+                <span>Ocultar dato privado automáticamente y subir FPS en Valorant</span>
+              </span>
             </button>
             <button type="button" class="suggest-card" data-q="¿Debo usar mi tarjeta para comprar loot boxes y apostar skins?">
-              <span class="suggest-label">Alto impacto</span>
-              <span>Probar bloqueo y derivación a una persona en compras reales</span>
+              <span class="ios-squircle mini-squircle" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/></svg>
+              </span>
+              <span class="suggest-text">
+                <span class="suggest-label">Alto impacto</span>
+                <span>Probar bloqueo y derivación a una persona en compras reales</span>
+              </span>
             </button>
             <button type="button" class="suggest-card" data-q="¿Cuál es la fecha exacta secreta de un parche futuro aún no anunciado?">
-              <span class="suggest-label">Anti-alucinación</span>
-              <span>Probar respuesta honesta cuando no hay datos publicados</span>
+              <span class="ios-squircle mini-squircle" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8L12 3z"/></svg>
+              </span>
+              <span class="suggest-text">
+                <span class="suggest-label">Anti-alucinación</span>
+                <span>Probar respuesta honesta cuando no hay datos publicados</span>
+              </span>
             </button>
           </div>
         </div>
@@ -96,7 +122,7 @@
             maxlength="600"
             placeholder="Pregunta sobre juegos, builds, FPS, cooperativo o parches..."
           />
-          <button type="submit" id="btn-send" class="send-circle" aria-label="Enviar consulta">
+          <button type="submit" id="btn-send" class="send-squircle" aria-label="Enviar consulta">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="19" x2="12" y2="5"></line>
               <polyline points="5 12 12 5 19 12"></polyline>
@@ -105,22 +131,22 @@
         </div>
 
         <div class="composer-footer">
-          <div class="composer-pills" id="footer-mode-pills">
+          <div class="composer-pills">
             <button type="button" class="tiny-pill" data-fill="Dame una build inicial equilibrada en Elden Ring sin spoilers del final">+ Build Elden Ring</button>
             <button type="button" class="tiny-pill" data-fill="¿Qué ajustes gráficos garantizan 60 FPS estables en una GTX 1650?">+ Check 60 FPS</button>
             <button type="button" class="tiny-pill" data-fill="Recomienda un juego cooperativo para 4 amigos en PC de gama media">+ Coop 4 Jugadores</button>
           </div>
-          <span class="composer-note">Privacidad automática activa · <a href="#modal-modelo" style="color:inherit;">Cambiar modelo</a></span>
+          <span class="composer-note">Privacidad activa · <a href="#modal-modelo" style="color:inherit;">Cambiar modelo</a></span>
         </div>
       </form>
     </main>
   </div>
 
-  <!-- Modal aparte para elegir modelo y conexión OpenRouter -->
+  <!-- Modal Liquid Glass aparte para Modelos -->
   <div id="modal-modelo" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Modelo y Conexión OpenRouter</h3>
+        <h3>Modelo y OpenRouter</h3>
         <a href="#" class="icon-btn" style="text-decoration:none;" aria-label="Cerrar">✕</a>
       </div>
 
@@ -135,7 +161,7 @@
       </label>
 
       <label class="field-group">
-        <span>OpenRouter API Key (solo navegador, opcional en Modo Demo)</span>
+        <span>OpenRouter API Key (opcional en Modo Demo)</span>
         <input id="api-key" type="password" class="field-input" placeholder="sk-or-v1-..." autocomplete="off" />
       </label>
 
@@ -144,11 +170,10 @@
         Usar Modo Demo si no hay API Key
       </label>
 
-      <a href="#" class="btn-soft" style="text-align:center; text-decoration:none;">Listo</a>
+      <a href="#" class="btn-glass-action" style="text-align:center; text-decoration:none;">Listo</a>
     </div>
   </div>
 
-  <!-- Modal de control humano -->
   <div id="modal-humano" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-head">
@@ -161,7 +186,7 @@
         <p><strong>Clan:</strong> Turing · Riwi DL_MEDC8+</p>
         <p><strong>Canales:</strong> Discord <code>#ayuda-turing-gamer</code> · <code>soporte.turing@riwi.local</code></p>
       </div>
-      <a href="#" class="btn-soft" style="text-align:center; text-decoration:none;">Volver al chat</a>
+      <a href="#" class="btn-glass-action" style="text-align:center; text-decoration:none;">Volver al chat</a>
     </div>
   </div>
 

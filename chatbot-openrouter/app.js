@@ -100,7 +100,7 @@ function agregarMensaje({ rol, texto, esError = false, fuente = "", cargando = f
   row.className = `msg-row ${rol}`;
 
   const avatar = document.createElement("span");
-  avatar.className = `avatar ${rol === "usuario" ? "user" : "bot"}`;
+  avatar.className = `ios-squircle avatar-squircle ${rol === "usuario" ? "user" : "bot"}`;
   avatar.textContent = rol === "usuario" ? "TÚ" : "NP";
 
   const div = document.createElement("div");
