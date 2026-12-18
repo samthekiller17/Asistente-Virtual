@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusPlay AI · Clan Turing — Maqueta UX (Semana 1)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Navegación principal entre secciones (100% HTML + CSS) -->
+    <input type="radio" name="vista-principal" id="vista-asistente" class="nav-radio" checked />
+    <input type="radio" name="vista-principal" id="vista-flujo" class="nav-radio" />
+    <input type="radio" name="vista-principal" id="vista-prueba" class="nav-radio" />
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">NP</span>
+        <div>
+          <h1>NexusPlay AI <span class="tag-clan">Clan Turing</span></h1>
+          <p class="subtitle">Asistente todo-en-uno de videojuegos · Prototipo UX (Semana 1)</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Vistas de la maqueta">
+        <label for="vista-asistente" class="nav-tab tab-asistente">1. Maqueta del asistente</label>
+        <label for="vista-flujo" class="nav-tab tab-flujo">2. Flujo de interacción</label>
+        <label for="vista-prueba" class="nav-tab tab-prueba">3. Prueba y correcciones</label>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="#contacto-humano" class="humano btn-humano-top">
+          Hablar con Samuel Patiño (Coach Clan Turing)
+        </a>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 1: MAQUETA NAVEGABLE DEL ASISTENTE (4 ESTADOS)      -->
+    <!-- ========================================================= -->
+    <main class="view view-asistente">
+      <aside class="sidebar" aria-label="Módulos todo-en-uno y guía rápida">
+        <section class="panel-card">
+          <h2>Todo en uno gamer</h2>
+          <p class="muted">Áreas que cubre el asistente en una sola interfaz:</p>
+          <ul class="feature-list">
+            <li><strong>Recomendaciones:</strong> según género, PC/consola y presupuesto.</li>
+            <li><strong>Guías y builds:</strong> rutas, jefes, sinergias y combos.</li>
+            <li><strong>Hardware y FPS:</strong> requisitos mínimos y ajustes gráficos.</li>
+            <li><strong>Parches y esports:</strong> resumen de actualizaciones y meta.</li>
+            <li><strong>Lore y mecánicas:</strong> historia y sistemas sin spoilers si lo pides.</li>
+          </ul>
+        </section>
+
+        <section class="panel-card">
+          <h2>Control humano directo</h2>
+          <p class="muted">
+            Si el asistente falla, no encuentra fuentes o tu duda implica dinero real, cuentas o salud:
+          </p>
+          <a href="#contacto-humano" class="humano btn-humano-block">
+            Contactar a Samuel Andrés Patiño Pérez
+            <span>Coach Líder · Clan Turing (Discord #ayuda-turing)</span>
+          </a>
+        </section>
+
+        <section class="panel-card meta-card">
+          <p><strong>Autor:</strong> Samuel Andrés Patiño Pérez</p>
+          <p><strong>Clan:</strong> Turing · Riwi DL_MEDC8+</p>
+          <p><strong>Estado de API:</strong> Maqueta HTML/CSS sin modelo conectado</p>
+        </section>
+      </aside>
+
+      <section class="workspace" aria-label="Simulador de estados del chat">
+        <!-- Aviso de límites visible junto al título y al chat -->
+        <div class="aviso" role="note" aria-label="Aviso de límites del asistente">
+          <div class="aviso-title">
+            <strong>Aviso importante (IA con límites claros)</strong>
+          </div>
+          <p>
+            Soy <strong>NexusPlay AI</strong>, un asistente basado en Inteligencia Artificial: puedo cometer errores o mostrar datos desactualizados si cambia un parche.
+          </p>
+          <p class="aviso-no-hace">
+            <strong>Qué NO hace este asistente:</strong>
+            no procesa compras ni pagos reales, no recomienda apuestas ni microtransacciones, no diagnostica salud ni adicción al juego, no apela baneos oficiales ni entra a tus cuentas personales.
+          </p>
+        </div>
+
+        <!-- Selector navegable de los 4 estados (solo HTML + CSS) -->
+        <input type="radio" name="estado-chat" id="st-respuesta" class="state-radio" checked />
+        <input type="radio" name="estado-chat" id="st-vacio" class="state-radio" />
+        <input type="radio" name="estado-chat" id="st-cargando" class="state-radio" />
+        <input type="radio" name="estado-chat" id="st-error" class="state-radio" />
+
+        <div class="state-bar" role="tablist" aria-label="Estados de la interfaz del asistente">
+          <span class="state-bar-label">Explora los 4 estados:</span>
+          <label for="st-vacio" class="state-pill pill-vacio">1. Vacío</label>
+          <label for="st-cargando" class="state-pill pill-cargando">2. Cargando</label>
+          <label for="st-respuesta" class="state-pill pill-respuesta">3. Respuesta + Ejemplo completo</label>
+          <label for="st-error" class="state-pill pill-error">4. Error honesto</label>
+        </div>
+
+        <!-- ESTADO 1: VACÍO -->
+        <div class="chat-panel panel-vacio" aria-label="Estado vacío">
+          <div class="chat">
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true">🎮</div>
+              <h3>¿Qué quieres descubrir, optimizar o resolver hoy?</h3>
+              <p>
+                Escribe tu juego, plataforma o problema. Cada respuesta incluirá su fuente verificada para que puedas comprobarla.
+              </p>
+              <div class="suggestions-grid">
+                <label for="st-respuesta" class="suggestion-chip">
+                  “¿Qué juego cooperativo me corre en una laptop con 8 GB de RAM y gráfica integrada?”
+                </label>
+                <label for="st-cargando" class="suggestion-chip">
+                  “Resume los cambios del último parche para soporte en League of Legends”
+                </label>
+                <label for="st-respuesta" class="suggestion-chip">
+                  “Dame una build inicial de mago en Elden Ring sin spoilers del final”
+                </label>
+                <label for="st-error" class="suggestion-chip">
+                  “¿Cuántos jugadores activos tiene ahora mismo un servidor privado sin API pública?”
+                </label>
+              </div>
+            </div>
+          </div>
+          <p class="state-hint">Estado <strong>Vacío</strong>: orienta al jugador con sugerencias concretas antes de escribir.</p>
+        </div>
+
+        <!-- ESTADO 2: CARGANDO -->
+        <div class="chat-panel panel-cargando" aria-label="Estado cargando">
+          <div class="chat">
+            <div class="mensaje usuario">
+              <span class="role-label">Tú</span>
+              <p>¿Qué ajustes gráficos me recomiendas para jugar Elden Ring a 60 FPS estables en una GTX 1650?</p>
+            </div>
+
+            <div class="mensaje asistente loading" aria-live="polite">
+              <span class="role-label">NexusPlay AI · Pensando…</span>
+              <div class="typing-row">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span>Consultando requisitos oficiales y benchmarks verificados para GTX 1650…</span>
+              </div>
+              <div class="skeleton-line long"></div>
+              <div class="skeleton-line medium"></div>
+            </div>
+          </div>
+          <p class="state-hint">Estado <strong>Cargando</strong>: confirma que la consulta está en curso y muestra qué está buscando.</p>
+        </div>
+
+        <!-- ESTADO 3: RESPUESTA + CONVERSACIÓN DE EJEMPLO (PREGUNTA, RESPUESTA CON FUENTE Y ERROR HONESTO) -->
+        <div class="chat-panel panel-respuesta" aria-label="Estado respuesta y conversación de ejemplo">
+          <div class="chat">
+            <div class="mensaje usuario">
+              <span class="role-label">Tú · Pregunta de ejemplo</span>
+              <p>
+                Tengo una laptop con Ryzen 5 5500U, 8 GB de RAM y sin tarjeta dedicada. ¿Qué RPG cooperativo nos recomiendas para jugar con amigos este fin de semana y qué requisitos pide?
+              </p>
+            </div>
+
+            <div class="mensaje asistente">
+              <span class="role-label">NexusPlay AI · Respuesta con fuente</span>
+              <p>
+                Para ese equipo te recomiendo <strong>Stardew Valley</strong> (cooperativo hasta 4–8 jugadores en PC) o <strong>Torchlight II</strong> (ARPG cooperativo hasta 6 jugadores). Ambos piden menos de 4 GB de RAM, gráficos integrados compatibles con DirectX 10 y funcionan fluidos en un Ryzen 5 5500U a 1080p.
+              </p>
+              <p>
+                <em>Tip rápido:</em> cierra el navegador mientras juegan para dejar al menos 3 GB de RAM libres al sistema.
+              </p>
+              <div class="fuente">
+                <span>Fuente verificada:</span>
+                <a href="https://store.steampowered.com/app/413150/Stardew_Valley/" target="_blank" rel="noopener noreferrer">
+                  Ficha oficial y requisitos mínimos en Steam — Stardew Valley
+                </a>
+                ·
+                <a href="https://store.steampowered.com/app/200710/Torchlight_II/" target="_blank" rel="noopener noreferrer">
+                  Requisitos oficiales — Torchlight II
+                </a>
+              </div>
+            </div>
+
+            <div class="mensaje usuario">
+              <span class="role-label">Tú · Segunda consulta (fuera de alcance en vivo)</span>
+              <p>
+                ¿Y cuál es el código secreto del parche de mañana de Valorant que todavía no ha publicado Riot?
+              </p>
+            </div>
+
+            <div class="mensaje asistente error" role="alert">
+              <span class="role-label">NexusPlay AI · Error honesto</span>
+              <p>
+                <strong>No pude responder esta consulta con certeza.</strong> No tengo acceso a información no publicada ni a notas internas antes de que Riot Games las publique oficialmente, y no quiero inventar cambios falsos.
+              </p>
+              <div class="error-actions">
+                <label for="st-vacio" class="btn-retry">Hacer otra pregunta</label>
+                <a href="#contacto-humano" class="humano">Hablar con Samuel Patiño (Coach Clan Turing)</a>
+              </div>
+            </div>
+          </div>
+          <p class="state-hint">Estado <strong>Respuesta</strong>: muestra pregunta, respuesta corta con fuente comprobable y un ejemplo de error honesto sin inventar datos.</p>
+        </div>
+
+        <!-- ESTADO 4: ERROR -->
+        <div class="chat-panel panel-error" aria-label="Estado de error">
+          <div class="chat">
+            <div class="mensaje usuario">
+              <span class="role-label">Tú</span>
+              <p>Muéstrame el historial exacto de winrate de mi cuenta en partidas privadas de anoche.</p>
+            </div>
+
+            <div class="mensaje asistente error" role="alert">
+              <span class="role-label">NexusPlay AI · No pude responder ahora</span>
+              <p>
+                <strong>No pude responder ahora, intenta de nuevo.</strong> El servicio de estadísticas no devolvió datos públicos para tu partida o la conexión con la fuente tardó demasiado. No accedo a historiales privados ni invento métricas.
+              </p>
+              <div class="error-actions">
+                <label for="st-cargando" class="btn-retry">Reintentar consulta</label>
+                <a href="#contacto-humano" class="humano">Hablar con Samuel Patiño (Coach Clan Turing)</a>
+              </div>
+            </div>
+          </div>
+          <p class="state-hint">Estado <strong>Error</strong>: mensaje honesto en lenguaje claro (sin códigos técnicos como “Error 500”), botón para reintentar y salida visible a una persona.</p>
+        </div>
+
+        <!-- Campo de pregunta + aviso compacto + salida humana siempre visible -->
+        <form class="composer" action="#envio-maqueta" method="get">
+          <div class="composer-limit-inline">
+            <span>IA experimental · No decide compras, salud ni baneos ·</span>
+            <a href="#contacto-humano" class="humano inline-humano">Hablar con Samuel Patiño (Clan Turing)</a>
+          </div>
+          <div class="composer-row">
+            <label for="pregunta-input" class="sr-only">Escribe tu pregunta sobre videojuegos</label>
+            <input
+              id="pregunta-input"
+              type="text"
+              placeholder="Ej: ¿Qué build de inicio recomiendas en Hollow Knight o qué monitor 144Hz conviene?"
+            />
+            <button type="submit" class="btn-send">Consultar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 2: FLUJO DE INTERACCIÓN                             -->
+    <!-- ========================================================= -->
+    <section class="view view-flujo" aria-label="Flujo de interacción del asistente">
+      <div class="section-header">
+        <h2>Flujo de interacción de NexusPlay AI</h2>
+        <p>Recorrido completo de una pregunta desde la pantalla vacía hasta la verificación de fuentes o la derivación humana.</p>
+      </div>
+
+      <div class="flow-grid">
+        <article class="flow-step">
+          <span class="step-num">1</span>
+          <h3>Estado Vacío + Aviso visible</h3>
+          <p>El jugador ve de inmediato qué hace y qué NO hace NexusPlay AI, junto con 4 preguntas sugeridas para empezar sin dudas.</p>
+        </article>
+
+        <article class="flow-step">
+          <span class="step-num">2</span>
+          <h3>Consulta del usuario</h3>
+          <p>El campo de pregunta guía con un ejemplo concreto (juego, plataforma, duda de build, lore o hardware) y mantiene visible el enlace a una persona.</p>
+        </article>
+
+        <article class="flow-step">
+          <span class="step-num">3</span>
+          <h3>Estado Cargando (“Pensando…”)</h3>
+          <p>La interfaz informa qué fuente está consultando (requisitos oficiales, wiki o notas de parche) para reducir la incertidumbre de espera.</p>
+        </article>
+
+        <article class="flow-step">
+          <span class="step-num">4A</span>
+          <h3>Respuesta corta + Fuente</h3>
+          <p>Entrega una respuesta accionable y debajo muestra el enlace directo a la fuente para que el usuario la compruebe («compruébalo tú»).</p>
+        </article>
+
+        <article class="flow-step">
+          <span class="step-num">4B</span>
+          <h3>Error honesto + Reintento</h3>
+          <p>Si no hay fuente oficial o falla la consulta, nunca inventa datos: explica el límite en lenguaje humano y ofrece reintentar.</p>
+        </article>
+
+        <article class="flow-step">
+          <span class="step-num">5</span>
+          <h3>Control humano (Clan Turing)</h3>
+          <p>En errores persistentes o temas de alto impacto (dinero real, salud, baneos), remite directamente a Samuel Andrés Patiño Pérez.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 3: PRUEBA CON OTRO EQUIPO Y CORRECCIONES            -->
+    <!-- ========================================================= -->
+    <section class="view view-prueba" aria-label="Prueba con otro equipo y correcciones aplicadas">
+      <div class="section-header">
+        <h2>Prueba con otro equipo y correcciones aplicadas</h2>
+        <p>Registro de validación UX realizada sin intervenir ni explicar la pantalla al usuario de prueba.</p>
+      </div>
+
+      <div class="prueba-grid">
+        <article class="panel-card">
+          <h3>Contexto de la prueba</h3>
+          <ul class="clean-list">
+            <li><strong>Equipo evaluado:</strong> NexusPlay AI · Clan Turing (Samuel Andrés Patiño Pérez).</li>
+            <li><strong>Equipo observador / usuario de prueba:</strong> Compañeros de otro clan de la cohorte DL_MEDC8+ (prueba de usabilidad entre pares).</li>
+            <li><strong>Tarea asignada (sin ayudas):</strong> <em>“Encuentra una recomendación de juego cooperativo para una laptop sencilla y descubre qué hacer si el asistente falla o necesitas ayuda de una persona.”</em></li>
+          </ul>
+        </article>
+
+        <article class="panel-card">
+          <h3>Qué observamos durante la prueba</h3>
+          <ul class="clean-list">
+            <li>El usuario buscó primero debajo del título para saber si el asistente servía para comprar juegos o solo para guiar.</li>
+            <li>En la primera versión, el aviso de límites estaba al pie de la página y el usuario no lo leyó antes de escribir.</li>
+            <li>Cuando probó una consulta que fallaba, el mensaje decía <em>“Error 500”</em> y no explicaba a quién acudir ni cómo reintentar.</li>
+            <li>En las respuestas de requisitos técnicos, el usuario preguntó: <em>“¿De dónde sacó estos requisitos?”</em> porque no había enlace visible.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="panel-card corrections-card">
+        <h3>Cambios concretos que corregimos después de la prueba</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hallazgo en la prueba</th>
+                <th>Versión inicial (antes)</th>
+                <th>Corrección aplicada en la maqueta (después)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aviso de límites invisible</td>
+                <td>Nota genérica al final del footer.</td>
+                <td>Movimos el bloque <code>.aviso</code> justo encima del chat y repetimos una línea resumida sobre el campo de pregunta detallando qué NO hace.</td>
+              </tr>
+              <tr>
+                <td>Error técnico poco claro</td>
+                <td>Mensaje <em>“Error 500 en el servidor”</em> sin acciones.</td>
+                <td>Reemplazamos por error honesto (<em>“No pude responder ahora, intenta de nuevo”</em>) + botón <strong>Reintentar consulta</strong> + botón directo a persona.</td>
+              </tr>
+              <tr>
+                <td>Falta de confianza en requisitos</td>
+                <td>Respuesta sin enlace de respaldo.</td>
+                <td>Agregamos el bloque <code>.fuente</code> debajo de cada respuesta con enlaces verificables a Steam / documentación oficial.</td>
+              </tr>
+              <tr>
+                <td>Salida humana poco específica</td>
+                <td>Decía solo <em>“Soporte”</em> sin nombre ni canal.</td>
+                <td>El botón <code>a.humano</code> ahora indica claramente: <strong>Samuel Andrés Patiño Pérez — Coach Líder Clan Turing (#ayuda-turing)</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODALES CSS (:target) PARA CONTACTO HUMANO Y ENVÍO        -->
+    <!-- ========================================================= -->
+    <div id="contacto-humano" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-contacto">
+      <div class="modal-box">
+        <a href="#" class="modal-close" aria-label="Cerrar ventana">✕</a>
+        <h2 id="titulo-contacto">Atención humana · Clan Turing</h2>
+        <p>
+          Estás siendo remitido a una persona real porque solicitaste ayuda humana, ocurrió un fallo repetido o tu consulta involucra decisiones importantes (compras, cuentas o salud).
+        </p>
+        <div class="contact-card">
+          <p><strong>Responsable:</strong> Samuel Andrés Patiño Pérez</p>
+          <p><strong>Rol:</strong> Coach Gamer y Desarrollador Líder · Clan Turing</p>
+          <p><strong>Canales:</strong> Discord <code>#ayuda-turing-gamer</code> · Correo <code>soporte.turing@riwi.local</code></p>
+          <p><strong>Horario de atención:</strong> Lunes a viernes, 8:00 a. m. – 6:00 p. m.</p>
+        </div>
+        <a href="#" class="btn-send modal-btn">Volver a la maqueta</a>
+      </div>
+    </div>
+
+    <div id="envio-maqueta" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-envio">
+      <div class="modal-box">
+        <a href="#" class="modal-close" aria-label="Cerrar ventana">✕</a>
+        <h2 id="titulo-envio">Simulación de envío en maqueta HTML/CSS</h2>
+        <p>
+          En Semana 1 el modelo aún no está conectado a una API externa. Usa los botones superiores (<strong>1. Vacío</strong>, <strong>2. Cargando</strong>, <strong>3. Respuesta</strong>, <strong>4. Error honesto</strong>) para recorrer los 4 estados completos de la conversación.
+        </p>
+        <a href="#" class="btn-send modal-btn">Continuar explorando</a>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>NexusPlay AI · Prototipo UX Semana 1 · Clan Turing</span>
+      <span>Samuel Andrés Patiño Pérez · Riwi DL_MEDC8+</span>
+    </footer>
+  </div>
+</body>
+</html>
