@@ -2,7 +2,8 @@
 
 **Autor:** Samuel Andrés Patiño Pérez  
 **Clan:** Turing  
-**Repositorio:** `https://github.com/samthekiller17/Asistente-Virtual.git`
+**Repositorio:** `https://github.com/samthekiller17/Asistente-Virtual.git`  
+**Chatbot publicado (Lovable + OpenRouter):** `https://nexusplayai.lovable.app/`
 
 ---
 

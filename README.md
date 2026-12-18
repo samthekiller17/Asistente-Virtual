@@ -2,7 +2,8 @@
 
 **Autor:** Samuel Andrés Patiño Pérez  
 **Clan:** Turing  
-**Módulo:** DL_MEDC8+ · Trayecto 2 · IA: diseño y criterio (Riwi)
+**Módulo:** DL_MEDC8+ · Trayecto 2 · IA: diseño y criterio (Riwi)  
+**Chatbot publicado (Lovable + OpenRouter):** [https://nexusplayai.lovable.app/](https://nexusplayai.lovable.app/)
 
 ---
 
