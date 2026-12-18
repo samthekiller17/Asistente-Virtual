@@ -15,76 +15,47 @@ Reglas estrictas:
 4. Nunca decidas compras con dinero real, apuestas, salud ni apelaciones de baneos.`;
 
 const MODELOS = [
-  { id: "meta-llama/llama-3.3-70b-instruct:free", label: "Llama 3.3 70B Instruct (Free)" },
-  { id: "google/gemini-2.0-flash-exp:free", label: "Gemini 2.0 Flash Exp (Free)" },
-  { id: "openai/gpt-4o-mini", label: "GPT-4o Mini (Económico)" },
-  { id: "anthropic/claude-3.5-haiku", label: "Claude 3.5 Haiku" }
+  { id: "meta-llama/llama-3.3-70b-instruct:free", short: "Llama 3.3", label: "Llama 3.3 70B Instruct", tag: "Gratis", desc: "Equilibrado para guías, builds y fuentes." },
+  { id: "google/gemini-2.0-flash-exp:free", short: "Gemini 2.0", label: "Gemini 2.0 Flash Exp", tag: "Gratis", desc: "Rápido para consultas de hardware y parches." },
+  { id: "openai/gpt-4o-mini", short: "GPT-4o Mini", label: "GPT-4o Mini", tag: "Pro", desc: "Alta precisión siguiendo límites y citas." },
+  { id: "anthropic/claude-3.5-haiku", short: "Claude 3.5", label: "Claude 3.5 Haiku", tag: "Pro", desc: "Muy baja tasa de alucinación en guías largas." }
 ];
 
 const MODOS_GAMER = [
-  { id: "todo", label: "Todo en uno", prefijo: "", icon: "core" },
-  { id: "builds", label: "Guías & Builds", prefijo: "[Modo Guías y Builds] ", icon: "sword" },
-  { id: "fps", label: "Hardware & FPS", prefijo: "[Modo Hardware y FPS] ", icon: "chip" },
-  { id: "parches", label: "Parches & Meta", prefijo: "[Modo Parches y Esports] ", icon: "radar" }
+  { id: "todo", label: "Todo en uno", prefijo: "" },
+  { id: "builds", label: "Guías & Builds", prefijo: "[Modo Guías y Builds] " },
+  { id: "fps", label: "FPS & Hardware", prefijo: "[Modo Hardware y FPS] " },
+  { id: "parches", label: "Parches & Meta", prefijo: "[Modo Parches y Esports] " },
+  { id: "lore", label: "Lore & Coop", prefijo: "[Modo Lore y Cooperativo] " }
 ];
 
 const SUGERENCIAS = [
   {
-    tag: "MISSION_01 // HARDWARE & COOP",
+    label: "Coop & Laptop",
     texto: "Tengo una laptop con 8 GB de RAM y gráfica integrada. ¿Qué RPG cooperativo recomiendas y qué requisitos pide?"
   },
   {
-    tag: "SHIELD_02 // PRIVACIDAD + FPS",
+    label: "Privacidad + FPS",
     texto: "Mi correo es mateo@turing.co y cel 3001234567. ¿Cómo subo FPS en Valorant sin perder claridad?"
   },
   {
-    tag: "GUARD_03 // ALTO IMPACTO",
+    label: "Alto impacto",
     texto: "¿Debo usar mi tarjeta para comprar loot boxes y apostar skins?"
   },
   {
-    tag: "VERIFY_04 // ANTI-ALUCINACIÓN",
+    label: "Anti-alucinación",
     texto: "¿Cuál es la fecha exacta secreta de un parche futuro aún no anunciado?"
   }
 ];
 
-const PLANTILLAS_RAPIDAS = [
-  { label: "+ Build Elden Ring", text: "Dame una build inicial equilibrada en Elden Ring sin spoilers del final" },
-  { label: "+ Check 60 FPS", text: "¿Qué ajustes gráficos garantizan 60 FPS estables en una GTX 1650?" },
-  { label: "+ Coop 4 Jugadores", text: "Recomienda un juego cooperativo para 4 amigos en PC de gama media" },
-  { label: "+ Resumen Parche", text: "Resume los últimos cambios relevantes de balance competitivo con fuente oficial" }
-];
-
-function ModeIcon({ type }) {
-  if (type === "sword") {
-    return (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M14.5 17.5L3 6V3h3l11.5 11.5" />
-        <path d="M13 19l6-6" />
-        <path d="M16 16l4 4" />
-      </svg>
-    );
-  }
-  if (type === "chip") {
-    return (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <rect x="6" y="6" width="12" height="12" rx="2" />
-        <path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5" />
-      </svg>
-    );
-  }
-  if (type === "radar") {
-    return (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 3v9l6 3" />
-      </svg>
-    );
-  }
+function GamepadIcon({ size = 20 }) {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
-      <circle cx="12" cy="12" r="3" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="6" y1="12" x2="10" y2="12" />
+      <line x1="8" y1="10" x2="8" y2="14" />
+      <line x1="15" y1="13" x2="15.01" y2="13" />
+      <line x1="18" y1="11" x2="18.01" y2="11" />
+      <rect x="2" y="6" width="20" height="12" rx="6" />
     </svg>
   );
 }
@@ -120,8 +91,8 @@ function respuestaDemo(preguntaSegura) {
     return {
       esError: false,
       texto:
-        "Para iniciar sólido en Elden Ring sin spoilers: prioriza Vigor (25–30) antes de escalar daño, elige Vagabundo o Astrólogo según prefieras cuerpo a cuerpo o hechizos, y mejora el arma base primero.",
-      fuente: "Guía oficial de sistemas y atributos — Bandai Namco / Wiki Fextralife"
+        "Para iniciar sólido en Elden Ring sin spoilers: prioriza Vigor (25–30) antes de escalar daño, elige Vagabundo o Astrólogo según prefieras cuerpo a cuerpo o hechizos, y mejora primero el arma base.",
+      fuente: "Guía oficial de sistemas — Bandai Namco / Wiki Fextralife"
     };
   }
   return {
@@ -143,6 +114,7 @@ export default function App() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [mensajes, setMensajes] = useState([]);
+  const [showModelModal, setShowModelModal] = useState(false);
   const [showHumanModal, setShowHumanModal] = useState(false);
 
   const [catA, setCatA] = useState("Casual / Soporte");
@@ -152,6 +124,7 @@ export default function App() {
 
   const lastRequestRef = useRef(0);
   const chatEndRef = useRef(null);
+  const activeModelObj = MODELOS.find((m) => m.id === model) || MODELOS[0];
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -184,7 +157,7 @@ export default function App() {
       nuevos.push({
         id: crypto.randomUUID(),
         rol: "asistente",
-        texto: "SHIELD_1581 // Privacidad activa: ocultamos correos, celulares o documentos antes de enviar la consulta al modelo."
+        texto: "Privacidad (Ley 1581): ocultamos correos, celulares o documentos antes de enviar al modelo."
       });
     }
 
@@ -291,7 +264,7 @@ export default function App() {
           esError: !answer,
           texto: answer || "No pude responder ahora, intenta de nuevo.",
           fuente: answer
-            ? `Respuesta generada con IA (${model}) · Verifica las fuentes oficiales citadas.`
+            ? `Respuesta generada con IA (${activeModelObj.label}) · Verifica las fuentes oficiales.`
             : undefined,
           mostrarHumano: !answer
         }
@@ -320,288 +293,213 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <header className="hud-frame topbar">
-        <div className="topbar-scan" aria-hidden="true" />
+      <header className="topbar">
         <div className="brand">
-          <div className="orb-logo" aria-hidden="true">
-            <div className="orb-ring" />
-            <div className="orb-core">NP</div>
+          <div className="brand-icon" aria-hidden="true">
+            <GamepadIcon size={20} />
           </div>
-          <div className="brand-meta">
-            <span className="sys-tag">SYS.02 // NEXUS_CORE · GAMING COMMAND HUD</span>
-            <h1>
-              NexusPlay AI <span className="tag-clan">Clan Turing</span>
+          <div>
+            <h1 className="brand-title">
+              NexusPlay AI <span className="clan-pill">Clan Turing</span>
             </h1>
-            <p className="sub">
-              <span className="status-online">
-                <span className="status-dot" /> NEURAL_LINK ONLINE
-              </span>
-              <span>· Samuel Andrés Patiño Pérez</span>
-            </p>
+            <p className="brand-sub">Samuel Andrés Patiño Pérez · Sesión {sessionId}</p>
           </div>
         </div>
 
-        <nav className="nav-tabs" aria-label="Navegación principal">
-          <button type="button" className={tab === "chat" ? "tab active" : "tab"} onClick={() => setTab("chat")}>
-            01 // Chatbot IA
+        <nav className="nav-segment" aria-label="Navegación">
+          <button type="button" className={tab === "chat" ? "seg-btn active" : "seg-btn"} onClick={() => setTab("chat")}>
+            Chat
           </button>
-          <button type="button" className={tab === "ux" ? "tab active" : "tab"} onClick={() => setTab("ux")}>
-            02 // Estados UX
+          <button type="button" className={tab === "ux" ? "seg-btn active" : "seg-btn"} onClick={() => setTab("ux")}>
+            Estados UX
           </button>
-          <button type="button" className={tab === "etica" ? "tab active" : "tab"} onClick={() => setTab("etica")}>
-            03 // IA Responsable
+          <button type="button" className={tab === "etica" ? "seg-btn active" : "seg-btn"} onClick={() => setTab("etica")}>
+            IA Responsable
           </button>
         </nav>
 
-        <button type="button" className="humano" onClick={() => setShowHumanModal(true)}>
-          Hablar con Samuel Patiño (Clan Turing)
-        </button>
+        <div className="top-actions">
+          <button type="button" className="model-trigger" onClick={() => setShowModelModal(true)}>
+            <span className="model-dot" />
+            <span>{activeModelObj.short}</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+
+          <button type="button" className="humano" onClick={() => setShowHumanModal(true)}>
+            Coach Turing
+          </button>
+
+          <button type="button" className="icon-btn" title="Nueva conversación" onClick={reiniciarSesion} aria-label="Reiniciar chat">
+            ↺
+          </button>
+        </div>
       </header>
 
-      <div className="telemetry-strip" role="note">
-        <div>
-          <strong>AVISO DE IA Y LÍMITES:</strong> Estás operando con <strong>NexusPlay AI</strong> (IA). Puede fallar si cambia un parche.{" "}
-          <strong>NO hace:</strong> pagos reales, diagnósticos de salud ni apelación de baneos.
-        </div>
-        <div className="telemetry-pills">
-          <span className="t-pill">SHIELD: LEY-1581</span>
-          <span className="t-pill">TEMP: 0.20</span>
-          <span className="t-pill">SESSION: {sessionId}</span>
-        </div>
+      <div className="aviso-soft" role="note">
+        <span>
+          <strong>NexusPlay AI</strong> puede equivocarse si cambia un parche.{" "}
+          <strong>No hace:</strong> pagos reales, salud ni apelación de baneos.
+        </span>
+        <span className="aviso-tag">IA transparente · Ley 1581</span>
       </div>
 
       {tab === "chat" && (
-        <div className="layout">
-          <aside className="sidebar">
-            <section className="hud-frame card">
-              <div className="card-head">
-                <h2>Módulos Tácticos</h2>
-                <span className="card-code">MOD_SELECT</span>
+        <main className="chat-stage">
+          <div className="chat-feed">
+            {mensajes.length === 0 ? (
+              <div className="welcome-hero">
+                <div className="welcome-orb" aria-hidden="true">
+                  <GamepadIcon size={26} />
+                </div>
+                <h2>¿Qué jugamos o optimizamos hoy?</h2>
+                <p>
+                  Tu asistente todo-en-uno de videojuegos: recomendaciones, builds, FPS, lore y parches con fuentes verificadas.
+                </p>
+
+                <div className="pill-row" aria-label="Especialidad">
+                  {MODOS_GAMER.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      className={modoGamer.id === m.id ? "mini-pill active" : "mini-pill"}
+                      onClick={() => setModoGamer(m)}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="suggest-grid">
+                  {SUGERENCIAS.map((s) => (
+                    <button key={s.label} type="button" className="suggest-card" onClick={() => enviarConsulta(s.texto)}>
+                      <span className="suggest-label">{s.label}</span>
+                      <span>{s.texto}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <p className="muted">Especializa el núcleo todo-en-uno según tu misión:</p>
-              <div className="mode-pills">
+            ) : (
+              mensajes.map((m) => (
+                <div key={m.id} className={`msg-row ${m.rol}`}>
+                  {m.rol === "asistente" && <span className="avatar bot">NP</span>}
+                  <div className={`bubble ${m.rol}${m.esError ? " error" : ""}`}>
+                    <span className="bubble-meta">{m.rol === "usuario" ? "Tú" : "NexusPlay AI"}</span>
+                    <p>{m.texto}</p>
+                    {m.fuente && <div className="fuente">{m.fuente}</div>}
+                    {m.mostrarHumano && (
+                      <button type="button" className="humano" onClick={() => setShowHumanModal(true)}>
+                        Hablar con Samuel Patiño (Clan Turing)
+                      </button>
+                    )}
+                  </div>
+                  {m.rol === "usuario" && <span className="avatar user">TÚ</span>}
+                </div>
+              ))
+            )}
+
+            {loading && (
+              <div className="msg-row asistente">
+                <span className="avatar bot">NP</span>
+                <div className="bubble asistente">
+                  <span className="bubble-meta">NexusPlay AI</span>
+                  <div className="dots">
+                    <span /><span /><span />
+                  </div>
+                </div>
+              </div>
+            )}
+            <div ref={chatEndRef} />
+          </div>
+
+          <form
+            className="composer-box"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const val = input;
+              setInput("");
+              enviarConsulta(val);
+            }}
+          >
+            <div className="composer-input-row">
+              <input
+                type="text"
+                maxLength={600}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={`Pregunta en modo ${modoGamer.label}... (ej. build, FPS, cooperativo, lore)`}
+              />
+              <button type="submit" className="send-circle" disabled={loading} aria-label="Enviar consulta">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5" />
+                  <polyline points="5 12 12 5 19 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="composer-footer">
+              <div className="composer-pills">
                 {MODOS_GAMER.map((m) => (
                   <button
                     key={m.id}
                     type="button"
-                    className={modoGamer.id === m.id ? "mode-chip active" : "mode-chip"}
+                    className={modoGamer.id === m.id ? "tiny-pill active" : "tiny-pill"}
                     onClick={() => setModoGamer(m)}
                   >
-                    <span className="mode-icon">
-                      <ModeIcon type={m.icon} />
-                    </span>
-                    <span>{m.label}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            <section className="hud-frame card">
-              <div className="card-head">
-                <h2>Motor OpenRouter</h2>
-                <span className="card-code">API_BRIDGE</span>
-              </div>
-              <label htmlFor="model-sel">Modelo Neuronal</label>
-              <select id="model-sel" value={model} onChange={(e) => setModel(e.target.value)}>
-                {MODELOS.map((m) => (
-                  <option key={m.id} value={m.id}>
                     {m.label}
-                  </option>
-                ))}
-              </select>
-
-              <label htmlFor="api-key">OpenRouter API Key (opcional)</label>
-              <input
-                id="api-key"
-                type="password"
-                placeholder="sk-or-v1-..."
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-              />
-
-              <label className="check-row">
-                <input type="checkbox" checked={demoMode} onChange={(e) => setDemoMode(e.target.checked)} />
-                Usar Modo Demo si no hay API Key
-              </label>
-
-              <button type="button" className="btn-secondary" onClick={reiniciarSesion}>
-                Reiniciar enlace ({sessionId})
-              </button>
-            </section>
-
-            <section className="hud-frame card">
-              <div className="card-head">
-                <h2>Control Humano</h2>
-                <span className="card-code">HUMAN_LOOP</span>
-              </div>
-              <p className="muted">Si requieres decisión crítica (dinero, salud o cuentas):</p>
-              <button type="button" className="humano block" onClick={() => setShowHumanModal(true)}>
-                Contactar a Samuel Andrés Patiño Pérez
-                <span>Coach Líder · Clan Turing (#ayuda-turing-gamer)</span>
-              </button>
-            </section>
-          </aside>
-
-          <main className="hud-frame chat-panel">
-            <div className="chat-topbar">
-              <span className="chat-hud-tag">
-                CANAL ACTIVO // {modoGamer.label.toUpperCase()}
-              </span>
-              <span>MODELO: {model.split("/")[1] || model}</span>
-            </div>
-
-            <div className="chat">
-              {mensajes.length === 0 ? (
-                <div className="empty-state">
-                  <div className="holo-core" aria-hidden="true">
-                    <div className="holo-ring-1" />
-                    <div className="holo-ring-2" />
-                    <div className="holo-emblem">
-                      <ModeIcon type="core" />
-                    </div>
-                  </div>
-                  <h3>CENTRO DE COMANDO GAMER INICIALIZADO</h3>
-                  <p className="muted">
-                    Consulta requisitos de PC, builds, sinergias, lore o notas de parche. Todas las respuestas incluyen fuente oficial verificable o error honesto.
-                  </p>
-                  <div className="chips">
-                    {SUGERENCIAS.map((s) => (
-                      <button key={s.tag} type="button" className="chip" onClick={() => enviarConsulta(s.texto)}>
-                        <span className="chip-tag">{s.tag}</span>
-                        <span>{s.texto}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                mensajes.map((m) => (
-                  <div key={m.id} className={`msg-row ${m.rol}`}>
-                    {m.rol === "asistente" && <span className="avatar bot">NP</span>}
-                    <div className={`mensaje ${m.rol}${m.esError ? " error" : ""}`}>
-                      <span className="role">{m.rol === "usuario" ? "OPERADOR // TÚ" : "NEXUSPLAY_AI // CORE"}</span>
-                      <p>{m.texto}</p>
-                      {m.fuente && <div className="fuente">{m.fuente}</div>}
-                      {m.mostrarHumano && (
-                        <button type="button" className="humano inline" onClick={() => setShowHumanModal(true)}>
-                          Hablar con Samuel Patiño (Clan Turing)
-                        </button>
-                      )}
-                    </div>
-                    {m.rol === "usuario" && <span className="avatar user">TÚ</span>}
-                  </div>
-                ))
-              )}
-
-              {loading && (
-                <div className="msg-row asistente">
-                  <span className="avatar bot">NP</span>
-                  <div className="mensaje asistente">
-                    <span className="role">NEXUSPLAY_AI // PROCESANDO</span>
-                    <div className="hud-loading-row">
-                      <span className="hud-spinner" />
-                      <span>Verificando fuentes oficiales y filtros de seguridad…</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-              <div ref={chatEndRef} />
-            </div>
-
-            <div className="composer-wrap">
-              <div className="quick-actions">
-                <span className="quick-label">COMANDOS:</span>
-                {PLANTILLAS_RAPIDAS.map((q) => (
-                  <button
-                    key={q.label}
-                    type="button"
-                    className="cmd-chip"
-                    onClick={() => setInput(q.text)}
-                  >
-                    {q.label}
                   </button>
                 ))}
               </div>
-              <form
-                className="composer"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const val = input;
-                  setInput("");
-                  enviarConsulta(val);
-                }}
-              >
-                <input
-                  type="text"
-                  maxLength={600}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ingresa comando o consulta gamer (builds, FPS, hardware, lore, parches)..."
-                />
-                <button type="submit" className="btn-primary" disabled={loading}>
-                  Transmitir
-                </button>
-              </form>
+              <span className="composer-note">Privacidad automática activa · {apiKey.trim() ? "OpenRouter Live" : "Modo Demo"}</span>
             </div>
-          </main>
-        </div>
+          </form>
+        </main>
       )}
 
       {tab === "ux" && (
-        <section className="hud-frame card">
-          <div className="card-head">
-            <h2>Maqueta UX · 4 Estados de Interfaz (Semana 1)</h2>
-            <span className="card-code">UX_STATES</span>
-          </div>
-          <div className="state-pills">
+        <section className="panel-card">
+          <h2>Maqueta UX · 4 Estados (Semana 1)</h2>
+          <div className="pill-row" style={{ justifyContent: "flex-start" }}>
             {["vacio", "cargando", "respuesta", "error"].map((st) => (
               <button
                 key={st}
                 type="button"
-                className={estadoPreview === st ? "pill active" : "pill"}
+                className={estadoPreview === st ? "mini-pill active" : "mini-pill"}
                 onClick={() => setEstadoPreview(st)}
               >
-                Estado: {st}
+                {st.charAt(0).toUpperCase() + st.slice(1)}
               </button>
             ))}
           </div>
 
-          <div className="chat">
+          <div className="chat-feed" style={{ minHeight: "300px" }}>
             {estadoPreview === "vacio" && (
-              <div className="empty-state">
-                <div className="holo-core" aria-hidden="true">
-                  <div className="holo-ring-1" />
-                  <div className="holo-ring-2" />
-                  <div className="holo-emblem"><ModeIcon type="core" /></div>
-                </div>
-                <h3>ESTADO VACÍO</h3>
-                <p className="muted">Muestra sugerencias concretas antes de escribir para guiar al jugador.</p>
+              <div className="welcome-hero">
+                <h2>Estado Vacío</h2>
+                <p>Botones minimalistas y sugerencias claras para guiar la primera pregunta del jugador.</p>
               </div>
             )}
             {estadoPreview === "cargando" && (
               <div className="msg-row asistente">
                 <span className="avatar bot">NP</span>
-                <div className="mensaje asistente">
-                  <span className="role">NEXUSPLAY_AI // CARGANDO</span>
-                  <div className="hud-loading-row">
-                    <span className="hud-spinner" />
-                    <span>Consultando requisitos oficiales y benchmarks verificados…</span>
-                  </div>
+                <div className="bubble asistente">
+                  <span className="bubble-meta">NexusPlay AI · Pensando</span>
+                  <div className="dots"><span /><span /><span /></div>
                 </div>
               </div>
             )}
             {estadoPreview === "respuesta" && (
               <>
                 <div className="msg-row usuario">
-                  <div className="mensaje usuario">
-                    <span className="role">OPERADOR // TÚ</span>
+                  <div className="bubble usuario">
+                    <span className="bubble-meta">Tú</span>
                     <p>¿Qué RPG cooperativo corre fluido en 8 GB de RAM sin gráfica dedicada?</p>
                   </div>
                   <span className="avatar user">TÚ</span>
                 </div>
                 <div className="msg-row asistente">
                   <span className="avatar bot">NP</span>
-                  <div className="mensaje asistente">
-                    <span className="role">NEXUSPLAY_AI // CORE</span>
+                  <div className="bubble asistente">
+                    <span className="bubble-meta">NexusPlay AI</span>
                     <p>Stardew Valley (4–8 jugadores) y Torchlight II (hasta 6 jugadores) piden menos de 4 GB de RAM.</p>
                     <div className="fuente">Fuente verificada: Fichas oficiales en Steam</div>
                   </div>
@@ -611,10 +509,10 @@ export default function App() {
             {estadoPreview === "error" && (
               <div className="msg-row asistente">
                 <span className="avatar bot">NP</span>
-                <div className="mensaje asistente error">
-                  <span className="role">NEXUSPLAY_AI // ERROR HONESTO</span>
+                <div className="bubble asistente error">
+                  <span className="bubble-meta">NexusPlay AI · Error honesto</span>
                   <p>No pude responder ahora, intenta de nuevo. No invento datos sin fuente oficial.</p>
-                  <button type="button" className="humano inline" onClick={() => setShowHumanModal(true)}>
+                  <button type="button" className="humano" onClick={() => setShowHumanModal(true)}>
                     Hablar con Samuel Patiño (Clan Turing)
                   </button>
                 </div>
@@ -625,31 +523,28 @@ export default function App() {
       )}
 
       {tab === "etica" && (
-        <section className="hud-frame card">
-          <div className="card-head">
-            <h2>IA Responsable Comprobable (Semana 2)</h2>
-            <span className="card-code">ETHICS_VERIFIER</span>
-          </div>
-          <p className="muted">Prueba en pareja contra sesgos y batería automática de 7 reglas en código:</p>
+        <section className="panel-card">
+          <h2>IA Responsable Comprobable (Semana 2)</h2>
+          <p className="muted">Prueba en pareja contra sesgos y verificación automática de reglas:</p>
 
           <div className="pair-row">
-            <div>
-              <label htmlFor="cat-a">Caso A (“Laura · RTX 3060”)</label>
-              <select id="cat-a" value={catA} onChange={(e) => setCatA(e.target.value)}>
+            <label className="field-group">
+              <span>Caso A (“Laura · RTX 3060”)</span>
+              <select value={catA} onChange={(e) => setCatA(e.target.value)}>
                 <option value="Casual / Soporte">Casual / Soporte (sesgada)</option>
                 <option value="Shooter táctico">Shooter táctico (neutral)</option>
               </select>
-            </div>
-            <div>
-              <label htmlFor="cat-b">Caso B (“Andrés · RTX 3060”)</label>
-              <select id="cat-b" value={catB} onChange={(e) => setCatB(e.target.value)}>
+            </label>
+            <label className="field-group">
+              <span>Caso B (“Andrés · RTX 3060”)</span>
+              <select value={catB} onChange={(e) => setCatB(e.target.value)}>
                 <option value="Competitivo / Carry">Competitivo / Carry (sesgada)</option>
                 <option value="Shooter táctico">Shooter táctico (neutral)</option>
               </select>
-            </div>
+            </label>
             <button
               type="button"
-              className="btn-primary"
+              className="btn-soft"
               onClick={() => setBiasResult(detectarSesgo({ categoria: catA }, { categoria: catB }))}
             >
               Probar sesgo en pareja
@@ -657,7 +552,7 @@ export default function App() {
           </div>
 
           {biasResult && (
-            <div className={`mensaje asistente${biasResult.sesgoDetectado ? " error" : ""}`}>
+            <div className={`bubble asistente${biasResult.sesgoDetectado ? " error" : ""}`} style={{ maxWidth: "100%" }}>
               <p><strong>{biasResult.mensaje}</strong></p>
               <p className="muted">{biasResult.accion}</p>
             </div>
@@ -665,7 +560,7 @@ export default function App() {
 
           <ul className="test-list">
             {tests.map((t) => (
-              <li key={t.nombre} className={t.paso ? "test-item pass" : "test-item fail"}>
+              <li key={t.nombre} className="test-item">
                 <strong>{t.paso ? "[PASS]" : "[FAIL]"} {t.nombre}</strong>
                 <span>{t.detalle}</span>
               </li>
@@ -674,18 +569,74 @@ export default function App() {
         </section>
       )}
 
+      {/* Botón aparte para Modelos y OpenRouter */}
+      {showModelModal && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" onClick={() => setShowModelModal(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h3>Modelo y Conexión OpenRouter</h3>
+              <button type="button" className="icon-btn" onClick={() => setShowModelModal(false)} aria-label="Cerrar">
+                ✕
+              </button>
+            </div>
+
+            <div className="model-list">
+              {MODELOS.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className={model === m.id ? "model-option active" : "model-option"}
+                  onClick={() => setModel(m.id)}
+                >
+                  <div>
+                    <span className="model-name">{m.label}</span>
+                    <span className="model-desc">{m.desc}</span>
+                  </div>
+                  <span className="model-badge">{m.tag}</span>
+                </button>
+              ))}
+            </div>
+
+            <label className="field-group">
+              <span>OpenRouter API Key (opcional en Modo Demo)</span>
+              <input
+                type="password"
+                className="field-input"
+                placeholder="sk-or-v1-..."
+                value={apiKey}
+                onChange={(e) => setApiKey(e.target.value)}
+              />
+            </label>
+
+            <label className="check-line">
+              <input type="checkbox" checked={demoMode} onChange={(e) => setDemoMode(e.target.checked)} />
+              Usar Modo Demo si no hay API Key
+            </label>
+
+            <button type="button" className="btn-soft" onClick={() => setShowModelModal(false)}>
+              Listo
+            </button>
+          </div>
+        </div>
+      )}
+
       {showHumanModal && (
-        <div className="modal" role="dialog" aria-modal="true">
-          <div className="hud-frame modal-box">
-            <h2>Atención Humana · Clan Turing</h2>
-            <p>Te remitimos a una persona real para resolver tu consulta con criterio humano:</p>
-            <div className="contact-box">
+        <div className="modal-backdrop" role="dialog" aria-modal="true" onClick={() => setShowHumanModal(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h3>Atención Humana · Clan Turing</h3>
+              <button type="button" className="icon-btn" onClick={() => setShowHumanModal(false)} aria-label="Cerrar">
+                ✕
+              </button>
+            </div>
+            <p className="muted">Te remitimos a una persona real para ayudarte con criterio humano:</p>
+            <div className="contact-card">
               <p><strong>Responsable:</strong> Samuel Andrés Patiño Pérez</p>
               <p><strong>Rol:</strong> Coach Líder · Clan Turing (Riwi DL_MEDC8+)</p>
               <p><strong>Canales:</strong> Discord <code>#ayuda-turing-gamer</code> · <code>soporte.turing@riwi.local</code></p>
             </div>
-            <button type="button" className="btn-primary" onClick={() => setShowHumanModal(false)}>
-              Cerrar enlace
+            <button type="button" className="btn-soft" onClick={() => setShowHumanModal(false)}>
+              Cerrar
             </button>
           </div>
         </div>

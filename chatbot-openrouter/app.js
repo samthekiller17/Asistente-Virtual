@@ -1,5 +1,5 @@
 /**
- * NexusPlay AI — Cliente OpenRouter + Cyber-HUD Multiusuario
+ * NexusPlay AI — Cliente OpenRouter Minimalista y Multiusuario
  * Autor: Samuel Andrés Patiño Pérez · Clan Turing
  */
 
@@ -62,21 +62,27 @@ const chatForm = document.getElementById("chat-form");
 const userInput = document.getElementById("user-input");
 const apiKeyInput = document.getElementById("api-key");
 const modelSelect = document.getElementById("model-select");
+const activeModelShort = document.getElementById("active-model-short");
 const demoModeCheckbox = document.getElementById("demo-mode");
 const clearSessionBtn = document.getElementById("btn-clear-session");
-const activeModeLabel = document.getElementById("active-mode-label");
 
 let activePrefix = "";
 let lastRequestAt = 0;
 let sessionId = obtenerSesionAislada();
-sessionBadge.textContent = `SESSION: ${sessionId}`;
+sessionBadge.textContent = `Samuel Andrés Patiño Pérez · Sesión ${sessionId}`;
 
-document.querySelectorAll("#mode-pills .mode-chip").forEach((btn) => {
+if (modelSelect && activeModelShort) {
+  modelSelect.addEventListener("change", () => {
+    const opt = modelSelect.options[modelSelect.selectedIndex];
+    activeModelShort.textContent = opt.getAttribute("data-short") || opt.textContent;
+  });
+}
+
+document.querySelectorAll("#mode-pills .mini-pill").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#mode-pills .mode-chip").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll("#mode-pills .mini-pill").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activePrefix = btn.getAttribute("data-prefix") || "";
-    activeModeLabel.textContent = `CANAL ACTIVO // ${btn.textContent.trim().toUpperCase()}`;
   });
 });
 
@@ -98,18 +104,18 @@ function agregarMensaje({ rol, texto, esError = false, fuente = "", cargando = f
   avatar.textContent = rol === "usuario" ? "TÚ" : "NP";
 
   const div = document.createElement("div");
-  div.className = `mensaje ${rol === "usuario" ? "usuario" : "asistente"}${esError ? " error" : ""}`;
+  div.className = `bubble ${rol === "usuario" ? "usuario" : "asistente"}${esError ? " error" : ""}`;
 
   const roleSpan = document.createElement("span");
-  roleSpan.className = "role";
-  roleSpan.textContent = rol === "usuario" ? "OPERADOR // TÚ" : cargando ? "NEXUSPLAY_AI // PROCESANDO" : "NEXUSPLAY_AI // CORE";
+  roleSpan.className = "bubble-meta";
+  roleSpan.textContent = rol === "usuario" ? "Tú" : cargando ? "NexusPlay AI · Pensando" : "NexusPlay AI";
   div.appendChild(roleSpan);
 
   if (cargando) {
-    const loader = document.createElement("div");
-    loader.className = "hud-loading-row";
-    loader.innerHTML = `<span class="hud-spinner"></span><span>${texto}</span>`;
-    div.appendChild(loader);
+    const dots = document.createElement("div");
+    dots.className = "dots";
+    dots.innerHTML = "<span></span><span></span><span></span>";
+    div.appendChild(dots);
   } else {
     const p = document.createElement("p");
     p.textContent = texto;
@@ -269,7 +275,7 @@ async function manejarEnvio(preguntaBruta) {
   if (preguntaSegura !== textoConModo) {
     agregarMensaje({
       rol: "asistente",
-      texto: "SHIELD_1581 // Privacidad activa: ocultamos correos, celulares o documentos antes de procesar tu consulta."
+      texto: "Privacidad (Ley 1581): ocultamos correos, celulares o documentos antes de procesar tu consulta."
     });
   }
 
@@ -288,7 +294,7 @@ async function manejarEnvio(preguntaBruta) {
   const cargandoNode = agregarMensaje({
     rol: "asistente",
     cargando: true,
-    texto: "Verificando fuentes oficiales y filtros de seguridad…"
+    texto: ""
   });
 
   try {
@@ -327,7 +333,7 @@ document.querySelectorAll("[data-q]").forEach((btn) => {
 clearSessionBtn.addEventListener("click", () => {
   sessionStorage.clear();
   sessionId = obtenerSesionAislada();
-  sessionBadge.textContent = `SESSION: ${sessionId}`;
+  sessionBadge.textContent = `Samuel Andrés Patiño Pérez · Sesión ${sessionId}`;
   chatLog.innerHTML = "";
   if (emptyBox) {
     emptyBox.style.display = "flex";
