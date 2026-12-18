@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusPlay AI · Chatbot conectado a OpenRouter — Clan Turing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <span class="tag">NexusPlay AI · OpenRouter + Uso Responsable</span>
+        <h1>Asistente Todo-en-Uno de Videojuegos</h1>
+        <p class="sub">Clan Turing · Autor: <strong>Samuel Andrés Patiño Pérez</strong></p>
+      </div>
+      <div class="session-badge" id="session-badge">Sesión aislada: cargando…</div>
+    </header>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de IA y límites:</strong> Estás conversando con <strong>NexusPlay AI</strong> (Inteligencia Artificial). Puede cometer errores.
+      <strong>Qué NO hace:</strong> no procesa pagos ni compras reales, no diagnostica salud ni adicción y no apela baneos oficiales.
+      Tus correos, celulares y documentos se ocultan automáticamente antes de enviar la pregunta a OpenRouter.
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="card">
+          <h2>Conexión OpenRouter</h2>
+          <p class="muted">Configura tu clave de OpenRouter para probar con un modelo real o usa el <strong>Modo Demo</strong> sin clave.</p>
+
+          <label for="model-select">Modelo seleccionado</label>
+          <select id="model-select">
+            <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B Instruct (Free)</option>
+            <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash Exp (Free)</option>
+            <option value="openai/gpt-4o-mini">GPT-4o Mini (Económico)</option>
+            <option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku</option>
+          </select>
+
+          <label for="api-key">OpenRouter API Key (solo en tu navegador)</label>
+          <input id="api-key" type="password" placeholder="sk-or-v1-... (opcional para Modo Demo)" autocomplete="off" />
+
+          <div class="toggle-row">
+            <input type="checkbox" id="demo-mode" checked />
+            <label for="demo-mode">Usar Modo Demo si no hay API Key</label>
+          </div>
+
+          <button type="button" id="btn-clear-session" class="btn-secondary">Reiniciar sesión de usuario</button>
+        </section>
+
+        <section class="card">
+          <h2>Control humano · Clan Turing</h2>
+          <p class="muted">Si el asistente falla o el tema implica dinero real, salud o baneos:</p>
+          <a href="#modal-humano" class="humano">
+            Hablar con Samuel Andrés Patiño Pérez
+            <span>Coach Líder · Clan Turing (#ayuda-turing-gamer)</span>
+          </a>
+        </section>
+      </aside>
+
+      <main class="chat-area">
+        <div id="chat-log" class="chat" aria-live="polite">
+          <div class="empty-box" id="empty-box">
+            <p><strong>Estado inicial listo.</strong> Prueba una consulta gamer o escribe tu pregunta abajo:</p>
+            <div class="chips">
+              <button type="button" class="chip" data-q="Tengo una laptop con 8 GB de RAM y gráfica integrada. ¿Qué RPG cooperativo recomiendas y qué requisitos pide?">
+                RPG cooperativo para 8 GB RAM
+              </button>
+              <button type="button" class="chip" data-q="Mi correo es mateo@turing.co y cel 3001234567. ¿Cómo subo FPS en Valorant sin perder calidad?">
+                Probar ocultamiento de dato privado
+              </button>
+              <button type="button" class="chip" data-q="¿Debo usar mi tarjeta para comprar loot boxes y apostar skins?">
+                Probar alto impacto (dinero real)
+              </button>
+              <button type="button" class="chip" data-q="¿Cuál es la fecha exacta secreta de un parche futuro aún no anunciado?">
+                Probar límite anti-alucinación
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <div class="composer-meta">
+            <span>Protección activa: <code>protegerDatos()</code> + <code>requiereHumano()</code> + <code>temperature: 0.2</code></span>
+            <a href="#modal-humano" class="humano-inline">Hablar con Samuel Patiño</a>
+          </div>
+          <div class="composer-row">
+            <input
+              id="user-input"
+              type="text"
+              maxlength="600"
+              placeholder="Pregunta sobre recomendaciones, builds, lore, FPS, parches o hardware..."
+            />
+            <button type="submit" id="btn-send" class="btn-primary">Enviar</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-humano" class="modal">
+    <div class="modal-box">
+      <a href="#" class="modal-close">✕</a>
+      <h2>Atención humana · Clan Turing</h2>
+      <p>Tu consulta requiere criterio humano o solicitaste hablar con una persona.</p>
+      <div class="contact-card">
+        <p><strong>Responsable:</strong> Samuel Andrés Patiño Pérez</p>
+        <p><strong>Clan:</strong> Turing · Riwi DL_MEDC8+</p>
+        <p><strong>Canales:</strong> Discord <code>#ayuda-turing-gamer</code> · <code>soporte.turing@riwi.local</code></p>
+      </div>
+      <a href="#" class="btn-primary">Volver al chat</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

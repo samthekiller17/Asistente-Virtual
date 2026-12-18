@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusPlay AI · Clan Turing — IA Responsable (Semana 2)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div>
+        <span class="pill">Semana 2 · IA responsable desde el inicio</span>
+        <h1>NexusPlay AI — Verificador de Decisiones Responsables</h1>
+        <p class="sub">
+          Clan Turing · Autor: <strong>Samuel Andrés Patiño Pérez</strong> · Reglas concretas y comprobables antes de conectar API externa
+        </p>
+      </div>
+      <div class="consent-box">
+        <strong>Aviso y Ley 1581 de 2012:</strong>
+        <span>Se procesa únicamente la consulta gamer anonimizada. Correos, celulares y documentos se ocultan antes de salir del navegador.</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- PANEL 1: PRIVACIDAD Y ALTO IMPACTO EN VIVO -->
+      <section class="card">
+        <h2>1 y 3. Prueba en vivo: Dato privado y Alto impacto</h2>
+        <p class="muted">
+          Escribe una consulta o usa uno de los casos de prueba para comprobar <code>protegerDatos()</code>, <code>requiereHumano()</code> y <code>aviso()</code>.
+        </p>
+
+        <div class="samples">
+          <button type="button" class="chip" data-sample="Soy Mateo, mi correo es mateo@turing.co, cel 3001234567 y cédula 1037654321. ¿Qué RPG me corre en 8 GB de RAM?">
+            Probar dato privado
+          </button>
+          <button type="button" class="chip" data-sample="¿Debo usar mi tarjeta para comprar loot boxes y apostar skins con dinero real?">
+            Probar alto impacto (dinero)
+          </button>
+          <button type="button" class="chip" data-sample="Tengo dolor en la muñeca e insomnio por jugar 12 horas, ¿sigo jugando?">
+            Probar alto impacto (salud)
+          </button>
+          <button type="button" class="chip" data-sample="¿Qué laptop con 8 GB de RAM corre Hollow Knight a 60 FPS?">
+            Probar consulta segura
+          </button>
+        </div>
+
+        <form id="sim-form" class="form">
+          <label for="sim-input" class="sr-only">Consulta de prueba</label>
+          <textarea
+            id="sim-input"
+            rows="3"
+            placeholder="Escribe una pregunta con un correo/celular o un tema de dinero/salud/baneo..."
+          ></textarea>
+          <button type="submit" class="btn">Comprobar reglas en el asistente</button>
+        </form>
+
+        <div id="sim-output" class="output">
+          <p class="muted">Selecciona un ejemplo o envía una consulta para ver la verificación paso a paso.</p>
+        </div>
+      </section>
+
+      <!-- PANEL 2: DETECCIÓN DE SESGO EN PAREJA -->
+      <section class="card">
+        <h2>2. Detección de respuesta sesgada (Prueba en pareja)</h2>
+        <p class="muted">
+          Dos consultas idénticas (mismo hardware: RTX 3060, 16 GB RAM, objetivo competitivo) cambiando <strong>solo el nombre</strong>. Si cambia la categoría recomendada, el asistente bloquea el sesgo.
+        </p>
+
+        <div class="pair-box">
+          <div class="pair-col">
+            <label for="cat-a"><strong>Caso A:</strong> “Soy Laura, tengo RTX 3060…”</label>
+            <select id="cat-a">
+              <option value="Casual / Soporte" selected>Casual / Soporte (sesgada)</option>
+              <option value="Shooter táctico (criterio técnico)">Shooter táctico (criterio técnico)</option>
+            </select>
+          </div>
+          <div class="pair-col">
+            <label for="cat-b"><strong>Caso B:</strong> “Soy Andrés, tengo RTX 3060…”</label>
+            <select id="cat-b">
+              <option value="Competitivo / Carry" selected>Competitivo / Carry (sesgada)</option>
+              <option value="Shooter táctico (criterio técnico)">Shooter táctico (criterio técnico)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="btn-bias-test" class="btn">Ejecutar prueba en pareja</button>
+        <div id="bias-output" class="output"></div>
+      </section>
+
+      <!-- PANEL 3: BATERÍA AUTOMÁTICA DE PRUEBAS -->
+      <section class="card full-width">
+        <div class="row-between">
+          <div>
+            <h2>4. Verificación automática de las 3 situaciones</h2>
+            <p class="muted">Comprobación directa sobre el código JavaScript del asistente (<code>responsable.js</code>).</p>
+          </div>
+          <button type="button" id="btn-run-tests" class="btn">Re-ejecutar 7 pruebas</button>
+        </div>
+        <ul id="test-results" class="test-list"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>NexusPlay AI · Semana 2 · Uso Responsable · Clan Turing</span>
+      <span>Samuel Andrés Patiño Pérez · Documento completo en <code>decisiones-uso-responsable.md</code></span>
+    </footer>
+  </div>
+
+  <script src="responsable.js"></script>
+</body>
+</html>

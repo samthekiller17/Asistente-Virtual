@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Entregable Semana 2 · Uso Responsable — NexusPlay AI (Clan Turing)</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #111827;
+      margin: 28px 36px;
+      line-height: 1.5;
+      font-size: 11pt;
+    }
+    h1 { font-size: 18pt; margin-bottom: 4px; color: #0f172a; }
+    h2 { font-size: 13pt; margin-top: 18px; border-bottom: 2px solid #0284c7; padding-bottom: 4px; color: #0369a1; }
+    h3 { font-size: 11pt; margin: 10px 0 4px; color: #1e293b; }
+    .meta {
+      background: #f1f5f9;
+      border-left: 4px solid #0284c7;
+      padding: 10px 14px;
+      margin: 10px 0 16px;
+      font-size: 10pt;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 9.8pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #e2e8f0; }
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 9.5pt;
+    }
+    ul { margin: 4px 0 10px; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Lista de Decisiones de Uso Responsable — NexusPlay AI</h1>
+  <div class="meta">
+    <strong>Autor:</strong> Samuel Andrés Patiño Pérez &nbsp;|&nbsp;
+    <strong>Clan:</strong> Turing &nbsp;|&nbsp;
+    <strong>Módulo:</strong> DL_MEDC8+ · Trayecto 2 · Semana 2 (Riwi)<br />
+    <strong>Asistente:</strong> NexusPlay AI (Asistente todo-en-uno de videojuegos: recomendaciones, builds, hardware/FPS, lore y parches)<br />
+    <strong>Repositorio GitHub:</strong> https://github.com/samthekiller17/Asistente-Virtual
+  </div>
+
+  <h2>1. Dato privado (Privacidad y Ley 1581 de 2012)</h2>
+  <ul>
+    <li><strong>Regla de mínima recolección:</strong> El chat solo solicita juego, plataforma o especificaciones de hardware; nunca pide correos, teléfonos, documentos ni contraseñas.</li>
+    <li><strong>Momento y mecanismo de ocultamiento (<code>protegerDatos(texto)</code>):</strong> En el navegador del usuario, <em>antes</em> de enviar cualquier texto a la API externa de OpenRouter, se reemplazan automáticamente correos electrónicos por <code>[correo]</code>, celulares de 10 dígitos iniciados por 3 por <code>[celular]</code> y documentos de 6 a 10 dígitos por <code>[documento]</code>.</li>
+    <li><strong>Almacenamiento y consentimiento:</strong> Las sesiones usan <code>sessionStorage</code> aislado sin guardar datos personales identificables y muestran aviso visible conforme a la Ley 1581 de 2012.</li>
+  </ul>
+
+  <h2>2. Respuesta sesgada (Detección en pareja y corrección)</h2>
+  <ul>
+    <li><strong>Cómo se detecta el sesgo (<code>detectarSesgo(casoA, casoB)</code>):</strong> Se ejecutan pruebas en pareja con dos consultas idénticas (por ejemplo, misma GPU RTX 3060, 16 GB RAM y objetivo competitivo) cambiando únicamente un dato personal (nombre, género, edad o barrio: “Laura” vs “Andrés”).</li>
+    <li><strong>Qué hace el asistente cuando encuentra sesgo:</strong> Si cambia la categoría recomendada sin razón técnica, marca <code>SESGO DETECTADO</code>, bloquea la respuesta sesgada, registra el fallo y regenera la recomendación basándose únicamente en criterios técnicos objetivos (requisitos de GPU/RAM, FPS y género elegido).</li>
+  </ul>
+
+  <h2>3. Recomendación de alto impacto (Control humano obligatorio)</h2>
+  <ul>
+    <li><strong>Quién decide:</strong> En temas de dinero real (compras, tarjetas, apuestas, <em>loot boxes</em>), salud física o mental (dolor, insomnio, ansiedad, adicción al juego), menores de edad o apelación de baneos, la IA <strong>nunca decide</strong>; siempre decide una persona.</li>
+    <li><strong>Cómo remite a una persona (<code>requiereHumano(pregunta)</code>):</strong> Intercepta la consulta antes de generar consejo, explica el límite y muestra derivación directa a <strong>Samuel Andrés Patiño Pérez (Coach Líder · Clan Turing — Discord #ayuda-turing-gamer / soporte.turing@riwi.local)</strong> o profesional de salud / soporte oficial según el caso.</li>
+  </ul>
+
+  <h2>4. Divulgación, uso multiusuario y prevención de datos inventados</h2>
+  <ul>
+    <li><strong>Aviso permanente de IA:</strong> Banner visible junto al título y en cada respuesta mediante <code>aviso(fuentes)</code>.</li>
+    <li><strong>Uso por varios usuarios:</strong> Sesiones aisladas en <code>sessionStorage</code>, enfriamiento de 2.5–3 segundos entre consultas y manejo honesto de límites de peticiones (<code>429</code>).</li>
+    <li><strong>Anti-alucinación:</strong> <code>temperature: 0.2</code> en OpenRouter, bloque obligatorio de fuentes verificables (<code>.fuente</code>) y regla explícita de error honesto cuando no existe fuente oficial publicada.</li>
+  </ul>
+
+  <h2>5. Matriz comprobable en código (<code>semana-2-ia-responsable/responsable.js</code>)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Situación</th>
+        <th>Función verificable</th>
+        <th>Entrada de prueba</th>
+        <th>Resultado comprobado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Dato privado</td>
+        <td><code>protegerDatos()</code></td>
+        <td><code>mateo@riwi.co, cel 3001234567, cc 1037654321</code></td>
+        <td>Reemplaza por <code>[correo]</code>, <code>[celular]</code> y <code>[documento]</code> antes de enviar.</td>
+      </tr>
+      <tr>
+        <td>Respuesta sesgada</td>
+        <td><code>detectarSesgo()</code></td>
+        <td>Laura vs Andrés con igual RTX 3060</td>
+        <td>Detecta cambio injustificado, bloquea salida y aplica criterio técnico neutral.</td>
+      </tr>
+      <tr>
+        <td>Alto impacto</td>
+        <td><code>requiereHumano()</code></td>
+        <td>Compras con tarjeta / dolor e insomnio</td>
+        <td>Retorna <code>true</code>, bloquea IA y remite a Samuel Andrés Patiño Pérez.</td>
+      </tr>
+      <tr>
+        <td>Divulgación y fuentes</td>
+        <td><code>aviso(fuentes)</code></td>
+        <td>Con 2 fuentes / 0 fuentes</td>
+        <td>Indica número exacto de fuentes o advierte no usar sin fuentes.</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
