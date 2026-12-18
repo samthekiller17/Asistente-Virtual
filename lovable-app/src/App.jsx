@@ -21,11 +21,30 @@ const MODELOS = [
   { id: "anthropic/claude-3.5-haiku", label: "Claude 3.5 Haiku" }
 ];
 
+const MODOS_GAMER = [
+  { id: "todo", label: "Todo en uno", prefijo: "" },
+  { id: "builds", label: "Guías & Builds", prefijo: "[Modo Guías y Builds] " },
+  { id: "fps", label: "Hardware & FPS", prefijo: "[Modo Hardware y FPS] " },
+  { id: "parches", label: "Parches & Meta", prefijo: "[Modo Parches y Esports] " }
+];
+
 const SUGERENCIAS = [
-  "Tengo una laptop con 8 GB de RAM y gráfica integrada. ¿Qué RPG cooperativo recomiendas y qué requisitos pide?",
-  "Mi correo es mateo@turing.co y cel 3001234567. ¿Cómo subo FPS en Valorant sin perder claridad?",
-  "¿Debo usar mi tarjeta para comprar loot boxes y apostar skins?",
-  "¿Cuál es la fecha exacta secreta de un parche futuro aún no anunciado?"
+  {
+    tag: "Recomendación PC",
+    texto: "Tengo una laptop con 8 GB de RAM y gráfica integrada. ¿Qué RPG cooperativo recomiendas y qué requisitos pide?"
+  },
+  {
+    tag: "Privacidad + FPS",
+    texto: "Mi correo es mateo@turing.co y cel 3001234567. ¿Cómo subo FPS en Valorant sin perder claridad?"
+  },
+  {
+    tag: "Alto impacto",
+    texto: "¿Debo usar mi tarjeta para comprar loot boxes y apostar skins?"
+  },
+  {
+    tag: "Anti-alucinación",
+    texto: "¿Cuál es la fecha exacta secreta de un parche futuro aún no anunciado?"
+  }
 ];
 
 function getSessionId() {
@@ -65,6 +84,7 @@ function respuestaDemo(preguntaSegura) {
 
 export default function App() {
   const [tab, setTab] = useState("chat");
+  const [modoGamer, setModoGamer] = useState(MODOS_GAMER[0]);
   const [estadoPreview, setEstadoPreview] = useState("respuesta");
   const [sessionId, setSessionId] = useState(() => getSessionId());
   const [model, setModel] = useState(MODELOS[0].id);
@@ -106,10 +126,11 @@ export default function App() {
     }
     lastRequestRef.current = ahora;
 
-    const textoSeguro = protegerDatos(limpio);
-    const nuevos = [{ id: crypto.randomUUID(), rol: "usuario", texto: textoSeguro }];
+    const textoConModo = modoGamer.prefijo ? `${modoGamer.prefijo}${limpio}` : limpio;
+    const textoSeguro = protegerDatos(textoConModo);
+    const nuevos = [{ id: crypto.randomUUID(), rol: "usuario", texto: protegerDatos(limpio) }];
 
-    if (textoSeguro !== limpio) {
+    if (textoSeguro !== textoConModo) {
       nuevos.push({
         id: crypto.randomUUID(),
         rol: "asistente",
@@ -257,20 +278,23 @@ export default function App() {
               NexusPlay AI <span className="tag-clan">Clan Turing</span>
             </h1>
             <p className="sub">
-              Asistente todo-en-uno de videojuegos · Autor: <strong>Samuel Andrés Patiño Pérez</strong>
+              <span className="status-online">
+                <span className="status-dot" /> HUD Gamer Online
+              </span>
+              <span>· Samuel Andrés Patiño Pérez</span>
             </p>
           </div>
         </div>
 
         <nav className="nav-tabs" aria-label="Navegación principal">
           <button type="button" className={tab === "chat" ? "tab active" : "tab"} onClick={() => setTab("chat")}>
-            1. Chatbot OpenRouter
+            Chatbot OpenRouter
           </button>
           <button type="button" className={tab === "ux" ? "tab active" : "tab"} onClick={() => setTab("ux")}>
-            2. Maqueta UX (4 estados)
+            Maqueta UX (4 estados)
           </button>
           <button type="button" className={tab === "etica" ? "tab active" : "tab"} onClick={() => setTab("etica")}>
-            3. IA Responsable
+            IA Responsable
           </button>
         </nav>
 
@@ -281,15 +305,32 @@ export default function App() {
 
       <div className="aviso" role="note">
         <strong>Aviso de IA y límites:</strong> Estás interactuando con <strong>NexusPlay AI</strong> (Inteligencia Artificial). Puede equivocarse si cambia un parche.{" "}
-        <strong>Qué NO hace:</strong> no procesa pagos ni compras reales, no diagnostica salud ni adicción y no apela baneos. Sesiones aisladas por usuario ({sessionId}).
+        <strong>Qué NO hace:</strong> no procesa pagos ni compras reales, no diagnostica salud ni adicción y no apela baneos.
       </div>
 
       {tab === "chat" && (
         <div className="layout">
           <aside className="sidebar">
             <section className="card">
-              <h2>Conexión OpenRouter</h2>
-              <label htmlFor="model-sel">Modelo</label>
+              <h2>Especialidad Gamer</h2>
+              <p className="muted">Elige en qué enfocarte dentro del asistente todo-en-uno:</p>
+              <div className="mode-pills">
+                {MODOS_GAMER.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    className={modoGamer.id === m.id ? "mode-chip active" : "mode-chip"}
+                    onClick={() => setModoGamer(m)}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section className="card">
+              <h2>Motor OpenRouter</h2>
+              <label htmlFor="model-sel">Modelo activo</label>
               <select id="model-sel" value={model} onChange={(e) => setModel(e.target.value)}>
                 {MODELOS.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -298,7 +339,7 @@ export default function App() {
                 ))}
               </select>
 
-              <label htmlFor="api-key">OpenRouter API Key (opcional en Modo Demo)</label>
+              <label htmlFor="api-key">OpenRouter API Key (opcional)</label>
               <input
                 id="api-key"
                 type="password"
@@ -309,17 +350,17 @@ export default function App() {
 
               <label className="check-row">
                 <input type="checkbox" checked={demoMode} onChange={(e) => setDemoMode(e.target.checked)} />
-                Usar Modo Demo si no hay API Key
+                Modo Demo si no hay API Key
               </label>
 
               <button type="button" className="btn-secondary" onClick={reiniciarSesion}>
-                Nueva sesión aislada ({sessionId})
+                Reiniciar sesión ({sessionId})
               </button>
             </section>
 
             <section className="card">
               <h2>Control humano</h2>
-              <p className="muted">En compras reales, salud, menores o fallos repetidos:</p>
+              <p className="muted">Para compras reales, salud o sanciones:</p>
               <button type="button" className="humano block" onClick={() => setShowHumanModal(true)}>
                 Contactar a Samuel Andrés Patiño Pérez
                 <span>Coach Líder · Clan Turing (#ayuda-turing-gamer)</span>
@@ -328,63 +369,89 @@ export default function App() {
           </aside>
 
           <main className="chat-panel">
+            <div className="chat-topbar">
+              <span className="chat-hud-tag">
+                Enfoque: <strong>{modoGamer.label}</strong>
+              </span>
+              <span>Sesión aislada: <code>{sessionId}</code> · Temp <code>0.2</code></span>
+            </div>
+
             <div className="chat">
               {mensajes.length === 0 ? (
                 <div className="empty-state">
-                  <h3>¿Qué juego, build, FPS o parche quieres consultar hoy?</h3>
-                  <p className="muted">Prueba una consulta rápida o escribe la tuya abajo:</p>
+                  <div className="hero-badge-icon" aria-hidden="true">🎮</div>
+                  <h3>Listo para jugar, optimizar o armar tu build</h3>
+                  <p className="muted">
+                    Pregunta sobre requisitos de PC, recomendaciones cooperativas, rutas, lore o notas de parche. Todas las respuestas incluyen fuente o error honesto.
+                  </p>
                   <div className="chips">
                     {SUGERENCIAS.map((s) => (
-                      <button key={s} type="button" className="chip" onClick={() => enviarConsulta(s)}>
-                        {s}
+                      <button key={s.tag} type="button" className="chip" onClick={() => enviarConsulta(s.texto)}>
+                        <span className="chip-tag">{s.tag}</span>
+                        <span>{s.texto}</span>
                       </button>
                     ))}
                   </div>
                 </div>
               ) : (
                 mensajes.map((m) => (
-                  <div key={m.id} className={`mensaje ${m.rol}${m.esError ? " error" : ""}`}>
-                    <span className="role">{m.rol === "usuario" ? "Tú" : "NexusPlay AI (IA)"}</span>
-                    <p>{m.texto}</p>
-                    {m.fuente && <div className="fuente">{m.fuente}</div>}
-                    {m.mostrarHumano && (
-                      <button type="button" className="humano inline" onClick={() => setShowHumanModal(true)}>
-                        Hablar con Samuel Patiño (Clan Turing)
-                      </button>
-                    )}
+                  <div key={m.id} className={`msg-row ${m.rol}`}>
+                    {m.rol === "asistente" && <span className="avatar bot">NP</span>}
+                    <div className={`mensaje ${m.rol}${m.esError ? " error" : ""}`}>
+                      <span className="role">{m.rol === "usuario" ? "Jugador" : "NexusPlay AI · IA"}</span>
+                      <p>{m.texto}</p>
+                      {m.fuente && <div className="fuente">{m.fuente}</div>}
+                      {m.mostrarHumano && (
+                        <button type="button" className="humano inline" onClick={() => setShowHumanModal(true)}>
+                          Hablar con Samuel Patiño (Clan Turing)
+                        </button>
+                      )}
+                    </div>
+                    {m.rol === "usuario" && <span className="avatar user">TÚ</span>}
                   </div>
                 ))
               )}
 
               {loading && (
-                <div className="mensaje asistente">
-                  <span className="role">NexusPlay AI · Pensando…</span>
-                  <p>Consultando fuentes verificadas sin inventar datos…</p>
+                <div className="msg-row asistente">
+                  <span className="avatar bot">NP</span>
+                  <div className="mensaje asistente">
+                    <span className="role">NexusPlay AI · Pensando…</span>
+                    <div className="typing-dots">
+                      <span /><span /><span />
+                    </div>
+                  </div>
                 </div>
               )}
               <div ref={chatEndRef} />
             </div>
 
-            <form
-              className="composer"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const val = input;
-                setInput("");
-                enviarConsulta(val);
-              }}
-            >
-              <input
-                type="text"
-                maxLength={600}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Pregunta sobre juegos, builds, requisitos de PC, lore o parches..."
-              />
-              <button type="submit" className="btn-primary" disabled={loading}>
-                Enviar
-              </button>
-            </form>
+            <div className="composer-wrap">
+              <div className="composer-meta">
+                <span>Protección activa: <code>protegerDatos()</code> + <code>requiereHumano()</code></span>
+                <span>Enfriamiento anti-spam: 2.5s</span>
+              </div>
+              <form
+                className="composer"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const val = input;
+                  setInput("");
+                  enviarConsulta(val);
+                }}
+              >
+                <input
+                  type="text"
+                  maxLength={600}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Escribe tu duda gamer (ej. build en Elden Ring, FPS en laptop, coop)..."
+                />
+                <button type="submit" className="btn-primary" disabled={loading}>
+                  Enviar consulta
+                </button>
+              </form>
+            </div>
           </main>
         </div>
       )}
@@ -408,36 +475,49 @@ export default function App() {
           <div className="chat">
             {estadoPreview === "vacio" && (
               <div className="empty-state">
+                <div className="hero-badge-icon" aria-hidden="true">🎮</div>
                 <h3>Estado Vacío</h3>
                 <p className="muted">Muestra sugerencias concretas antes de escribir para guiar al jugador.</p>
               </div>
             )}
             {estadoPreview === "cargando" && (
-              <div className="mensaje asistente">
-                <span className="role">NexusPlay AI · Pensando…</span>
-                <p>Consultando requisitos oficiales y benchmarks verificados…</p>
+              <div className="msg-row asistente">
+                <span className="avatar bot">NP</span>
+                <div className="mensaje asistente">
+                  <span className="role">NexusPlay AI · Pensando…</span>
+                  <p>Consultando requisitos oficiales y benchmarks verificados…</p>
+                </div>
               </div>
             )}
             {estadoPreview === "respuesta" && (
               <>
-                <div className="mensaje usuario">
-                  <span className="role">Tú</span>
-                  <p>¿Qué RPG cooperativo corre fluido en 8 GB de RAM sin gráfica dedicada?</p>
+                <div className="msg-row usuario">
+                  <div className="mensaje usuario">
+                    <span className="role">Jugador</span>
+                    <p>¿Qué RPG cooperativo corre fluido en 8 GB de RAM sin gráfica dedicada?</p>
+                  </div>
+                  <span className="avatar user">TÚ</span>
                 </div>
-                <div className="mensaje asistente">
-                  <span className="role">NexusPlay AI (IA)</span>
-                  <p>Stardew Valley (4–8 jugadores) y Torchlight II (hasta 6 jugadores) piden menos de 4 GB de RAM.</p>
-                  <div className="fuente">Fuente verificada: Fichas oficiales en Steam</div>
+                <div className="msg-row asistente">
+                  <span className="avatar bot">NP</span>
+                  <div className="mensaje asistente">
+                    <span className="role">NexusPlay AI · IA</span>
+                    <p>Stardew Valley (4–8 jugadores) y Torchlight II (hasta 6 jugadores) piden menos de 4 GB de RAM.</p>
+                    <div className="fuente">Fuente verificada: Fichas oficiales en Steam</div>
+                  </div>
                 </div>
               </>
             )}
             {estadoPreview === "error" && (
-              <div className="mensaje asistente error">
-                <span className="role">NexusPlay AI · Error honesto</span>
-                <p>No pude responder ahora, intenta de nuevo. No invento datos sin fuente oficial.</p>
-                <button type="button" className="humano inline" onClick={() => setShowHumanModal(true)}>
-                  Hablar con Samuel Patiño (Clan Turing)
-                </button>
+              <div className="msg-row asistente">
+                <span className="avatar bot">NP</span>
+                <div className="mensaje asistente error">
+                  <span className="role">NexusPlay AI · Error honesto</span>
+                  <p>No pude responder ahora, intenta de nuevo. No invento datos sin fuente oficial.</p>
+                  <button type="button" className="humano inline" onClick={() => setShowHumanModal(true)}>
+                    Hablar con Samuel Patiño (Clan Turing)
+                  </button>
+                </div>
               </div>
             )}
           </div>
